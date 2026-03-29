@@ -1,0 +1,3679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZone - Concepts Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           CSS RESET & BASE
+           ============================================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #F8FAFC;
+            color: #334155;
+            line-height: 1.7;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ============================================================
+           SIDEBAR
+           ============================================================ */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 100vh;
+            background: #1E293B;
+            color: #CBD5E1;
+            overflow-y: auto;
+            z-index: 100;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: #475569 #1E293B;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #1E293B;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 3px;
+        }
+
+        .sidebar-header {
+            padding: 28px 24px 20px;
+            border-bottom: 1px solid #334155;
+            background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #F1F5F9;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-header p {
+            font-size: 0.78rem;
+            color: #94A3B8;
+            font-weight: 400;
+        }
+
+        .sidebar-header .badge {
+            display: inline-block;
+            background: #3B82F6;
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .toc-section-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #64748B;
+            padding: 20px 24px 8px;
+        }
+
+        .toc-list {
+            list-style: none;
+            padding: 0 12px 20px;
+        }
+
+        .toc-list li {
+            margin: 1px 0;
+        }
+
+        .toc-list a {
+            display: block;
+            padding: 8px 12px;
+            font-size: 0.82rem;
+            color: #94A3B8;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            font-weight: 400;
+        }
+
+        .toc-list a:hover {
+            background: #334155;
+            color: #E2E8F0;
+        }
+
+        .toc-list a.section-link {
+            font-weight: 600;
+            color: #CBD5E1;
+            font-size: 0.85rem;
+        }
+
+        .toc-list a .toc-num {
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            background: #334155;
+            color: #94A3B8;
+            border-radius: 5px;
+            text-align: center;
+            line-height: 22px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-right: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .toc-list a:hover .toc-num {
+            background: #3B82F6;
+            color: #fff;
+        }
+
+        .toc-list .sub-item a {
+            padding-left: 46px;
+            font-size: 0.78rem;
+            color: #64748B;
+        }
+
+        .toc-list .sub-item a:hover {
+            color: #CBD5E1;
+        }
+
+        /* ============================================================
+           MAIN CONTENT
+           ============================================================ */
+        .main-content {
+            margin-left: 300px;
+            flex: 1;
+            min-height: 100vh;
+        }
+
+        .content-header {
+            background: linear-gradient(135deg, #1E40AF 0%, #7C3AED 50%, #DB2777 100%);
+            padding: 60px 60px 50px;
+            color: white;
+        }
+
+        .content-header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .content-header .subtitle {
+            font-size: 1.15rem;
+            font-weight: 400;
+            opacity: 0.9;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .content-header .tag-row {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .content-header .tag {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+
+        .content-body {
+            max-width: 880px;
+            padding: 50px 60px 80px;
+        }
+
+        /* ============================================================
+           SECTIONS
+           ============================================================ */
+        .section {
+            margin-bottom: 70px;
+        }
+
+        .section-heading {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #0F172A;
+            margin-bottom: 8px;
+            padding-top: 20px;
+            letter-spacing: -0.3px;
+        }
+
+        .section-heading .section-num {
+            display: inline-block;
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            color: #fff;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            text-align: center;
+            line-height: 38px;
+            font-size: 1rem;
+            font-weight: 800;
+            margin-right: 12px;
+            vertical-align: middle;
+        }
+
+        .section-divider {
+            height: 3px;
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6, transparent);
+            border: none;
+            border-radius: 2px;
+            margin-bottom: 30px;
+        }
+
+        /* ============================================================
+           SUBSECTIONS
+           ============================================================ */
+        .subsection {
+            margin-bottom: 40px;
+        }
+
+        .subsection h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1E293B;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #E2E8F0;
+        }
+
+        .subsection h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+
+        /* ============================================================
+           TEXT STYLES
+           ============================================================ */
+        p {
+            margin-bottom: 14px;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        strong {
+            color: #1E293B;
+            font-weight: 600;
+        }
+
+        ul, ol {
+            margin-bottom: 14px;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        .inline-code {
+            background: #EEF2FF;
+            color: #4338CA;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84rem;
+            font-weight: 500;
+        }
+
+        /* ============================================================
+           CODE BLOCKS
+           ============================================================ */
+        .code-block {
+            background: #1e1e2e;
+            border-radius: 12px;
+            margin: 18px 0 22px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+
+        .code-header {
+            background: #181825;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #313244;
+        }
+
+        .code-header .code-lang {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #6C7086;
+        }
+
+        .code-header .code-file {
+            font-size: 0.75rem;
+            color: #A6ADC8;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .code-block pre {
+            padding: 20px;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84rem;
+            line-height: 1.65;
+            color: #CDD6F4;
+            tab-size: 4;
+        }
+
+        .code-block pre::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .code-block pre::-webkit-scrollbar-thumb {
+            background: #45475A;
+            border-radius: 3px;
+        }
+
+        /* Syntax highlighting classes */
+        .kw { color: #CBA6F7; font-weight: 500; }   /* keywords: public, class, etc. */
+        .tp { color: #89B4FA; }                        /* types: String, int, etc. */
+        .st { color: #A6E3A1; }                        /* strings */
+        .cm { color: #6C7086; font-style: italic; }   /* comments */
+        .fn { color: #89DCEB; }                        /* function names */
+        .an { color: #F9E2AF; }                        /* annotations */
+        .nm { color: #FAB387; }                        /* numbers */
+        .op { color: #94E2D5; }                        /* operators/symbols */
+        .vr { color: #F38BA8; }                        /* variable highlight */
+        .pr { color: #EBA0AC; }                        /* property/field */
+
+        /* ============================================================
+           CALLOUT BOXES
+           ============================================================ */
+        .key-takeaway {
+            border-left: 4px solid #3B82F6;
+            background: #EFF6FF;
+            padding: 18px 22px;
+            border-radius: 0 10px 10px 0;
+            margin: 22px 0;
+        }
+
+        .key-takeaway .kt-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #1D4ED8;
+            margin-bottom: 6px;
+        }
+
+        .key-takeaway p {
+            color: #1E40AF;
+            margin-bottom: 0;
+            font-size: 0.92rem;
+        }
+
+        .analogy {
+            border-left: 4px solid #F59E0B;
+            background: #FFFBEB;
+            padding: 16px 22px;
+            border-radius: 0 10px 10px 0;
+            margin: 18px 0;
+        }
+
+        .analogy .analogy-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #B45309;
+            margin-bottom: 4px;
+        }
+
+        .analogy p {
+            color: #92400E;
+            margin-bottom: 0;
+            font-size: 0.92rem;
+        }
+
+        .warning-box {
+            border-left: 4px solid #EF4444;
+            background: #FEF2F2;
+            padding: 16px 22px;
+            border-radius: 0 10px 10px 0;
+            margin: 18px 0;
+        }
+
+        .warning-box .warning-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #DC2626;
+            margin-bottom: 4px;
+        }
+
+        .warning-box p {
+            color: #991B1B;
+            margin-bottom: 0;
+            font-size: 0.92rem;
+        }
+
+        .tip-box {
+            border-left: 4px solid #10B981;
+            background: #ECFDF5;
+            padding: 16px 22px;
+            border-radius: 0 10px 10px 0;
+            margin: 18px 0;
+        }
+
+        .tip-box .tip-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #059669;
+            margin-bottom: 4px;
+        }
+
+        .tip-box p {
+            color: #065F46;
+            margin-bottom: 0;
+            font-size: 0.92rem;
+        }
+
+        /* ============================================================
+           DIAGRAM BOXES
+           ============================================================ */
+        .diagram {
+            background: #F8FAFC;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 22px 0;
+            overflow-x: auto;
+        }
+
+        .diagram-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748B;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .flow-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .flow-box {
+            background: linear-gradient(135deg, #3B82F6, #2563EB);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .flow-box.green {
+            background: linear-gradient(135deg, #10B981, #059669);
+        }
+
+        .flow-box.purple {
+            background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+        }
+
+        .flow-box.orange {
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+        }
+
+        .flow-box.red {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+        }
+
+        .flow-box.slate {
+            background: linear-gradient(135deg, #475569, #334155);
+        }
+
+        .flow-arrow {
+            font-size: 1.3rem;
+            color: #94A3B8;
+            font-weight: 700;
+        }
+
+        /* MVC Diagram */
+        .mvc-diagram {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            gap: 16px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .mvc-box {
+            padding: 20px;
+            border-radius: 10px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .mvc-box h4 {
+            font-size: 1rem;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+
+        .mvc-box p {
+            font-size: 0.78rem;
+            opacity: 0.9;
+            color: rgba(255,255,255,0.9);
+            margin: 0;
+        }
+
+        .mvc-box.model { background: linear-gradient(135deg, #10B981, #059669); }
+        .mvc-box.controller { background: linear-gradient(135deg, #3B82F6, #2563EB); }
+        .mvc-box.view { background: linear-gradient(135deg, #8B5CF6, #7C3AED); }
+
+        .mvc-arrow {
+            font-size: 2rem;
+            color: #94A3B8;
+        }
+
+        /* ============================================================
+           TABLE
+           ============================================================ */
+        .concept-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            font-size: 0.9rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+        }
+
+        .concept-table thead {
+            background: #1E293B;
+            color: #fff;
+        }
+
+        .concept-table th {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.82rem;
+        }
+
+        .concept-table td {
+            padding: 11px 16px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .concept-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .concept-table tbody tr:nth-child(even) {
+            background: #F8FAFC;
+        }
+
+        .concept-table tbody tr:hover {
+            background: #EFF6FF;
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .page-footer {
+            background: #0F172A;
+            color: #94A3B8;
+            text-align: center;
+            padding: 30px 60px;
+            font-size: 0.85rem;
+            margin-left: 0;
+        }
+
+        .page-footer strong {
+            color: #E2E8F0;
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 1024px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .content-header {
+                padding: 40px 30px;
+            }
+
+            .content-header h1 {
+                font-size: 2rem;
+            }
+
+            .content-body {
+                padding: 30px;
+            }
+
+            .mvc-diagram {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .mvc-arrow {
+                transform: rotate(90deg);
+            }
+
+            .flow-row {
+                flex-direction: column;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SIDEBAR - TABLE OF CONTENTS
+     ============================================================ -->
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2>ShopZone</h2>
+        <p>Concepts Guide</p>
+        <span class="badge">Java E-Commerce</span>
+    </div>
+
+    <div class="toc-section-label">Table of Contents</div>
+    <ul class="toc-list">
+        <li>
+            <a href="#section-1" class="section-link">
+                <span class="toc-num">1</span> Java Basics Used
+            </a>
+        </li>
+        <li class="sub-item"><a href="#classes-objects">Classes &amp; Objects</a></li>
+        <li class="sub-item"><a href="#packages">Packages</a></li>
+        <li class="sub-item"><a href="#access-modifiers">Access Modifiers</a></li>
+        <li class="sub-item"><a href="#constructors">Constructors</a></li>
+        <li class="sub-item"><a href="#getters-setters">Getters &amp; Setters</a></li>
+        <li class="sub-item"><a href="#generics">Generics</a></li>
+        <li class="sub-item"><a href="#enums">Enums</a></li>
+
+        <li>
+            <a href="#section-2" class="section-link">
+                <span class="toc-num">2</span> Servlets
+            </a>
+        </li>
+        <li class="sub-item"><a href="#what-is-servlet">What is a Servlet</a></li>
+        <li class="sub-item"><a href="#httpservlet">HttpServlet</a></li>
+        <li class="sub-item"><a href="#webservlet-annotation">@WebServlet</a></li>
+        <li class="sub-item"><a href="#request-object">HttpServletRequest</a></li>
+        <li class="sub-item"><a href="#response-object">HttpServletResponse</a></li>
+        <li class="sub-item"><a href="#request-response-cycle">Request-Response Cycle</a></li>
+
+        <li>
+            <a href="#section-3" class="section-link">
+                <span class="toc-num">3</span> Filters
+            </a>
+        </li>
+        <li class="sub-item"><a href="#what-are-filters">What are Filters</a></li>
+        <li class="sub-item"><a href="#webfilter-annotation">@WebFilter</a></li>
+        <li class="sub-item"><a href="#filter-chain">FilterChain</a></li>
+        <li class="sub-item"><a href="#our-auth-filters">Our Auth Filters</a></li>
+
+        <li>
+            <a href="#section-4" class="section-link">
+                <span class="toc-num">4</span> Sessions &amp; Auth
+            </a>
+        </li>
+        <li class="sub-item"><a href="#http-stateless">HTTP is Stateless</a></li>
+        <li class="sub-item"><a href="#httpsession">HttpSession</a></li>
+        <li class="sub-item"><a href="#login-flow">Login Flow</a></li>
+
+        <li>
+            <a href="#section-5" class="section-link">
+                <span class="toc-num">5</span> Database (JDBC)
+            </a>
+        </li>
+        <li class="sub-item"><a href="#what-is-jdbc">What is JDBC</a></li>
+        <li class="sub-item"><a href="#driver-connection">DriverManager &amp; Connection</a></li>
+        <li class="sub-item"><a href="#prepared-statement">PreparedStatement</a></li>
+        <li class="sub-item"><a href="#result-set">ResultSet</a></li>
+        <li class="sub-item"><a href="#try-with-resources">Try-With-Resources</a></li>
+
+        <li>
+            <a href="#section-6" class="section-link">
+                <span class="toc-num">6</span> Design Patterns
+            </a>
+        </li>
+        <li class="sub-item"><a href="#mvc-pattern">MVC Pattern</a></li>
+        <li class="sub-item"><a href="#dao-pattern">DAO Pattern</a></li>
+        <li class="sub-item"><a href="#singleton-pattern">Singleton Pattern</a></li>
+        <li class="sub-item"><a href="#front-controller">Front Controller</a></li>
+
+        <li>
+            <a href="#section-7" class="section-link">
+                <span class="toc-num">7</span> Project Architecture
+            </a>
+        </li>
+        <li class="sub-item"><a href="#request-flow">Request Flow</a></li>
+        <li class="sub-item"><a href="#file-structure">File Structure</a></li>
+        <li class="sub-item"><a href="#maven-build">Maven Build</a></li>
+        <li class="sub-item"><a href="#war-file">WAR File</a></li>
+
+        <li>
+            <a href="#section-8" class="section-link">
+                <span class="toc-num">8</span> Security Concepts
+            </a>
+        </li>
+        <li class="sub-item"><a href="#password-hashing">Password Hashing</a></li>
+        <li class="sub-item"><a href="#sql-injection">SQL Injection</a></li>
+        <li class="sub-item"><a href="#xss">XSS</a></li>
+        <li class="sub-item"><a href="#csrf">CSRF</a></li>
+        <li class="sub-item"><a href="#session-security">Session Security</a></li>
+
+        <li>
+            <a href="#section-9" class="section-link">
+                <span class="toc-num">9</span> Frontend-Backend
+            </a>
+        </li>
+        <li class="sub-item"><a href="#rest-api">REST API</a></li>
+        <li class="sub-item"><a href="#json">JSON</a></li>
+        <li class="sub-item"><a href="#fetch-api">Fetch API</a></li>
+        <li class="sub-item"><a href="#cors">CORS</a></li>
+
+        <li>
+            <a href="#section-10" class="section-link">
+                <span class="toc-num">10</span> Build &amp; Deployment
+            </a>
+        </li>
+        <li class="sub-item"><a href="#prerequisites">Prerequisites</a></li>
+        <li class="sub-item"><a href="#setup-guide">Setup Guide</a></li>
+        <li class="sub-item"><a href="#common-errors">Common Errors</a></li>
+    </ul>
+</nav>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<main class="main-content">
+
+    <!-- HEADER -->
+    <header class="content-header">
+        <h1>ShopZone - Concepts Guide</h1>
+        <p class="subtitle">
+            A comprehensive, beginner-friendly guide to every Java and web development concept
+            used in the ShopZone e-commerce project. Each concept is explained with real code
+            from our actual codebase, so you can see theory in action.
+        </p>
+        <div class="tag-row">
+            <span class="tag">Java 11</span>
+            <span class="tag">Servlets</span>
+            <span class="tag">JDBC</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Maven</span>
+            <span class="tag">MVC Pattern</span>
+            <span class="tag">REST API</span>
+            <span class="tag">BCrypt</span>
+        </div>
+    </header>
+
+    <div class="content-body">
+
+        <!-- ============================================================
+             SECTION 1: JAVA BASICS
+             ============================================================ -->
+        <section class="section" id="section-1">
+            <h2 class="section-heading">
+                <span class="section-num">1</span> Java Basics Used
+            </h2>
+            <hr class="section-divider">
+
+            <!-- 1.1 Classes and Objects -->
+            <div class="subsection" id="classes-objects">
+                <h3>Classes and Objects</h3>
+                <p>
+                    In Java, everything revolves around <strong>classes</strong> and <strong>objects</strong>.
+                    A class is a blueprint &mdash; it defines what data something holds and what it can do.
+                    An object is an actual instance built from that blueprint.
+                </p>
+
+                <div class="analogy">
+                    <div class="analogy-title">Think of it like...</div>
+                    <p>
+                        A class is like a cookie cutter, and objects are the cookies.
+                        The cutter defines the shape (fields and methods), and every cookie you stamp
+                        out is an individual object with its own values.
+                    </p>
+                </div>
+
+                <p>
+                    In our project, <span class="inline-code">Product.java</span> is a class. Every product in the
+                    ShopZone store (Samsung Galaxy, MacBook Air, etc.) is an <strong>object</strong> of that class.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">com/ecommerce/model/Product.java</span>
+                    </div>
+<pre><span class="kw">public class</span> <span class="tp">Product</span> {
+
+    <span class="cm">// Fields (the data each product holds)</span>
+    <span class="kw">private</span> <span class="tp">int</span> <span class="pr">id</span>;
+    <span class="kw">private</span> <span class="tp">String</span> <span class="pr">name</span>;
+    <span class="kw">private</span> <span class="tp">String</span> <span class="pr">slug</span>;
+    <span class="kw">private</span> <span class="tp">String</span> <span class="pr">description</span>;
+    <span class="kw">private</span> <span class="tp">double</span> <span class="pr">price</span>;
+    <span class="kw">private</span> <span class="tp">double</span> <span class="pr">salePrice</span>;
+    <span class="kw">private</span> <span class="tp">int</span> <span class="pr">stock</span>;
+    <span class="kw">private</span> <span class="tp">int</span> <span class="pr">categoryId</span>;
+    <span class="kw">private</span> <span class="tp">String</span> <span class="pr">imageUrl</span>;
+    <span class="kw">private</span> <span class="tp">boolean</span> <span class="pr">isFeatured</span>;
+    <span class="kw">private</span> <span class="tp">boolean</span> <span class="pr">isActive</span>;
+
+    <span class="cm">// ... getters, setters, constructors, helper methods</span>
+}</pre>
+                </div>
+
+                <p>Creating an object from this class:</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">Creating a Product object</span>
+                    </div>
+<pre><span class="cm">// Creating a new Product object</span>
+<span class="tp">Product</span> phone = <span class="kw">new</span> <span class="tp">Product</span>();
+phone.<span class="fn">setName</span>(<span class="st">"Samsung Galaxy S24 Ultra"</span>);
+phone.<span class="fn">setPrice</span>(<span class="nm">134999.00</span>);
+phone.<span class="fn">setStock</span>(<span class="nm">50</span>);
+
+<span class="cm">// Now 'phone' is a Product object with its own data</span>
+<span class="tp">System</span>.out.<span class="fn">println</span>(phone.<span class="fn">getName</span>());  <span class="cm">// Samsung Galaxy S24 Ultra</span></pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        A class is a template. An object is a real thing created from that template.
+                        Our project has model classes (Product, User, Order, etc.) and we create objects
+                        from them whenever we read data from the database.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 1.2 Packages -->
+            <div class="subsection" id="packages">
+                <h3>Packages</h3>
+                <p>
+                    Packages are Java's way of organizing classes into folders. They prevent naming conflicts and
+                    keep your code structured. Our project uses the package <span class="inline-code">com.ecommerce</span>
+                    as the root, with sub-packages for different concerns.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">Package declaration at the top of every file</span>
+                    </div>
+<pre><span class="cm">// This file lives in: src/main/java/com/ecommerce/model/Product.java</span>
+<span class="kw">package</span> com.ecommerce.model;
+
+<span class="cm">// To use classes from other packages, you import them</span>
+<span class="kw">import</span> java.sql.Timestamp;
+<span class="kw">import</span> java.util.ArrayList;
+<span class="kw">import</span> java.util.List;</pre>
+                </div>
+
+                <p>Our project's package structure:</p>
+                <ul>
+                    <li><span class="inline-code">com.ecommerce.model</span> &mdash; Data classes (Product, User, Order, etc.)</li>
+                    <li><span class="inline-code">com.ecommerce.dao</span> &mdash; Database Access Objects (read/write DB)</li>
+                    <li><span class="inline-code">com.ecommerce.servlet</span> &mdash; HTTP request handlers (controllers)</li>
+                    <li><span class="inline-code">com.ecommerce.filter</span> &mdash; Request interceptors (auth checks)</li>
+                    <li><span class="inline-code">com.ecommerce.util</span> &mdash; Utility/helper classes</li>
+                </ul>
+
+                <div class="analogy">
+                    <div class="analogy-title">Think of it like...</div>
+                    <p>
+                        Packages are like folders on your computer. You would not dump all your photos,
+                        documents, and music into one folder. Similarly, you organize Java classes into
+                        packages by what they do.
+                    </p>
+                </div>
+
+                <p>
+                    The naming convention <span class="inline-code">com.ecommerce</span> follows the
+                    <strong>reverse domain name</strong> pattern. If your company's website is
+                    <em>ecommerce.com</em>, your packages start with <em>com.ecommerce</em>. This
+                    ensures globally unique package names.
+                </p>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        The <span class="inline-code">package</span> statement at the top of every Java file
+                        must match the folder structure on disk. Import statements let you use classes from
+                        other packages. This keeps large projects organized.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 1.3 Access Modifiers -->
+            <div class="subsection" id="access-modifiers">
+                <h3>Access Modifiers</h3>
+                <p>
+                    Access modifiers control who can see and use your classes, fields, and methods. Java has four levels:
+                </p>
+
+                <table class="concept-table">
+                    <thead>
+                        <tr>
+                            <th>Modifier</th>
+                            <th>Same Class</th>
+                            <th>Same Package</th>
+                            <th>Subclass</th>
+                            <th>Everywhere</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="inline-code">public</span></td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">protected</span></td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td><em>(default/package)</em></td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>No</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">private</span></td>
+                            <td>Yes</td>
+                            <td>No</td>
+                            <td>No</td>
+                            <td>No</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>
+                    In our Product class, all fields are <span class="inline-code">private</span>, and we provide
+                    <span class="inline-code">public</span> getters and setters. This is called <strong>encapsulation</strong>
+                    &mdash; hiding the internal data and controlling access through methods.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">Encapsulation in Product.java</span>
+                    </div>
+<pre><span class="kw">public class</span> <span class="tp">Product</span> {
+
+    <span class="kw">private</span> <span class="tp">double</span> <span class="pr">price</span>;       <span class="cm">// Only this class can touch the field directly</span>
+    <span class="kw">private</span> <span class="tp">double</span> <span class="pr">salePrice</span>;   <span class="cm">// Same here</span>
+
+    <span class="cm">// Public getter - anyone can READ the price</span>
+    <span class="kw">public</span> <span class="tp">double</span> <span class="fn">getPrice</span>() {
+        <span class="kw">return</span> price;
+    }
+
+    <span class="cm">// Public setter - anyone can SET the price (with potential validation)</span>
+    <span class="kw">public</span> <span class="tp">void</span> <span class="fn">setPrice</span>(<span class="tp">double</span> price) {
+        <span class="kw">this</span>.price = price;
+    }
+
+    <span class="cm">// A method that uses private fields to compute something</span>
+    <span class="kw">public</span> <span class="tp">double</span> <span class="fn">getEffectivePrice</span>() {
+        <span class="kw">return</span> (salePrice > <span class="nm">0</span> && salePrice < price) ? salePrice : price;
+    }
+}</pre>
+                </div>
+
+                <div class="analogy">
+                    <div class="analogy-title">Think of it like...</div>
+                    <p>
+                        Your bank account balance is "private." You can not directly change the number
+                        in the bank's database. Instead, you go through public methods like "deposit" and
+                        "withdraw" which have rules and validation. Same idea with private fields and
+                        public getters/setters.
+                    </p>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Make fields <span class="inline-code">private</span> and provide
+                        <span class="inline-code">public</span> methods to access them. This protects your
+                        data and lets you add validation or logic later without changing every file that
+                        uses the class.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 1.4 Constructors -->
+            <div class="subsection" id="constructors">
+                <h3>Constructors</h3>
+                <p>
+                    A constructor is a special method that runs when you create a new object with
+                    <span class="inline-code">new</span>. It initializes the object's state. Java gives you
+                    a free default (no-argument) constructor, but you can also write parameterized ones.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">Both constructors from Product.java</span>
+                    </div>
+<pre><span class="kw">public class</span> <span class="tp">Product</span> {
+
+    <span class="cm">// 1. Default constructor (no arguments)</span>
+    <span class="kw">public</span> <span class="fn">Product</span>() {
+        <span class="cm">// Creates an empty Product - fields get default values</span>
+        <span class="cm">// (0 for int, 0.0 for double, null for objects, false for boolean)</span>
+    }
+
+    <span class="cm">// 2. Parameterized constructor (sets everything at once)</span>
+    <span class="kw">public</span> <span class="fn">Product</span>(<span class="tp">int</span> id, <span class="tp">String</span> name, <span class="tp">String</span> slug, <span class="tp">String</span> description,
+                   <span class="tp">double</span> price, <span class="tp">double</span> salePrice, <span class="tp">int</span> stock,
+                   <span class="tp">int</span> categoryId, <span class="tp">String</span> categoryName,
+                   <span class="tp">String</span> imageUrl, <span class="tp">boolean</span> isFeatured, <span class="tp">boolean</span> isActive,
+                   <span class="tp">Timestamp</span> createdAt, <span class="tp">Timestamp</span> updatedAt,
+                   <span class="tp">double</span> averageRating, <span class="tp">int</span> reviewCount) {
+        <span class="kw">this</span>.id = id;
+        <span class="kw">this</span>.name = name;
+        <span class="kw">this</span>.slug = slug;
+        <span class="cm">// ... sets all fields</span>
+    }
+}</pre>
+                </div>
+
+                <p>How we use each:</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">Usage examples</span>
+                    </div>
+<pre><span class="cm">// Default constructor + setters (used in DAOs when reading from DB)</span>
+<span class="tp">Product</span> product = <span class="kw">new</span> <span class="tp">Product</span>();
+product.<span class="fn">setId</span>(rs.<span class="fn">getInt</span>(<span class="st">"id"</span>));
+product.<span class="fn">setName</span>(rs.<span class="fn">getString</span>(<span class="st">"name"</span>));
+product.<span class="fn">setPrice</span>(rs.<span class="fn">getDouble</span>(<span class="st">"price"</span>));
+
+<span class="cm">// Parameterized constructor (when you have all data upfront)</span>
+<span class="tp">Product</span> phone = <span class="kw">new</span> <span class="tp">Product</span>(<span class="nm">1</span>, <span class="st">"Samsung Galaxy"</span>, <span class="st">"samsung-galaxy"</span>,
+    <span class="st">"Amazing phone"</span>, <span class="nm">134999.0</span>, <span class="nm">124999.0</span>, <span class="nm">50</span>, <span class="nm">1</span>, <span class="st">"Electronics"</span>,
+    <span class="st">"/images/samsung.jpg"</span>, <span class="kw">true</span>, <span class="kw">true</span>, <span class="kw">null</span>, <span class="kw">null</span>, <span class="nm">4.5</span>, <span class="nm">12</span>);</pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Our project uses the <strong>default constructor + setters</strong> approach in DAOs
+                        (because we set fields one-by-one from database columns). Having both constructor
+                        types gives flexibility for different situations.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 1.5 Getters and Setters -->
+            <div class="subsection" id="getters-setters">
+                <h3>Getters and Setters</h3>
+                <p>
+                    Instead of making fields public, Java convention uses <strong>getter</strong> methods
+                    (to read a value) and <strong>setter</strong> methods (to write a value). This follows the
+                    <strong>JavaBeans convention</strong>:
+                </p>
+                <ul>
+                    <li>Getter: <span class="inline-code">getFieldName()</span> (or <span class="inline-code">isFieldName()</span> for booleans)</li>
+                    <li>Setter: <span class="inline-code">setFieldName(value)</span></li>
+                </ul>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">Product.java - Getters and Setters</span>
+                    </div>
+<pre><span class="kw">private</span> <span class="tp">String</span> <span class="pr">name</span>;
+<span class="kw">private</span> <span class="tp">boolean</span> <span class="pr">isFeatured</span>;
+
+<span class="cm">// Standard getter</span>
+<span class="kw">public</span> <span class="tp">String</span> <span class="fn">getName</span>() {
+    <span class="kw">return</span> name;
+}
+
+<span class="cm">// Standard setter</span>
+<span class="kw">public</span> <span class="tp">void</span> <span class="fn">setName</span>(<span class="tp">String</span> name) {
+    <span class="kw">this</span>.name = name;
+}
+
+<span class="cm">// Boolean getter uses "is" prefix (JavaBeans convention)</span>
+<span class="kw">public</span> <span class="tp">boolean</span> <span class="fn">isFeatured</span>() {
+    <span class="kw">return</span> isFeatured;
+}
+
+<span class="kw">public</span> <span class="tp">void</span> <span class="fn">setFeatured</span>(<span class="tp">boolean</span> featured) {
+    isFeatured = featured;
+}</pre>
+                </div>
+
+                <p>
+                    Why not just make fields public? Because with setters, you can add <strong>validation</strong>
+                    later without changing the rest of the code:
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">Adding validation to a setter</span>
+                    </div>
+<pre><span class="cm">// If price were public, anyone could write: product.price = -500;</span>
+<span class="cm">// With a setter, we can prevent that:</span>
+<span class="kw">public</span> <span class="tp">void</span> <span class="fn">setPrice</span>(<span class="tp">double</span> price) {
+    <span class="kw">if</span> (price < <span class="nm">0</span>) {
+        <span class="kw">throw new</span> <span class="tp">IllegalArgumentException</span>(<span class="st">"Price cannot be negative"</span>);
+    }
+    <span class="kw">this</span>.price = price;
+}</pre>
+                </div>
+
+                <p>
+                    Our Product class also has <strong>computed getters</strong> &mdash; methods that calculate
+                    values from existing fields:
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">Product.java - Computed getters</span>
+                    </div>
+<pre><span class="cm">// Returns sale price if it exists and is lower, otherwise regular price</span>
+<span class="kw">public</span> <span class="tp">double</span> <span class="fn">getEffectivePrice</span>() {
+    <span class="kw">return</span> (salePrice > <span class="nm">0</span> && salePrice < price) ? salePrice : price;
+}
+
+<span class="cm">// Calculate discount percentage on the fly</span>
+<span class="kw">public</span> <span class="tp">double</span> <span class="fn">getDiscountPercentage</span>() {
+    <span class="kw">if</span> (salePrice > <span class="nm">0</span> && salePrice < price) {
+        <span class="kw">return</span> <span class="tp">Math</span>.<span class="fn">round</span>(((price - salePrice) / price) * <span class="nm">100.0</span>);
+    }
+    <span class="kw">return</span> <span class="nm">0</span>;
+}
+
+<span class="cm">// Simple boolean check</span>
+<span class="kw">public</span> <span class="tp">boolean</span> <span class="fn">isInStock</span>() {
+    <span class="kw">return</span> stock > <span class="nm">0</span>;
+}</pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Getters and setters are the standard Java way to access private fields. They follow
+                        the JavaBeans naming convention which many frameworks expect (like JSON serializers).
+                        Computed getters let you derive values without storing redundant data.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 1.6 Generics -->
+            <div class="subsection" id="generics">
+                <h3>Generics</h3>
+                <p>
+                    Generics let you write code that works with different types while maintaining type safety.
+                    The angle brackets <span class="inline-code">&lt;T&gt;</span> tell the compiler what type
+                    a collection or class should hold.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">Generics used in ProductDAO.java</span>
+                    </div>
+<pre><span class="cm">// Without generics (old Java, unsafe):</span>
+<span class="tp">List</span> products = <span class="kw">new</span> <span class="tp">ArrayList</span>();        <span class="cm">// Can hold ANYTHING</span>
+products.<span class="fn">add</span>(<span class="st">"not a product"</span>);           <span class="cm">// No error! But it should be.</span>
+
+<span class="cm">// With generics (safe, modern Java):</span>
+<span class="tp">List</span>&lt;<span class="tp">Product</span>&gt; products = <span class="kw">new</span> <span class="tp">ArrayList</span>&lt;&gt;();  <span class="cm">// Only Product objects</span>
+products.<span class="fn">add</span>(<span class="st">"not a product"</span>);                   <span class="cm">// COMPILE ERROR! Caught early.</span>
+products.<span class="fn">add</span>(<span class="kw">new</span> <span class="tp">Product</span>());                     <span class="cm">// This works.</span></pre>
+                </div>
+
+                <p>Here is how we use generics in our actual DAO code:</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">ProductDAO.java - findAll method</span>
+                    </div>
+<pre><span class="kw">public</span> <span class="tp">List</span>&lt;<span class="tp">Product</span>&gt; <span class="fn">findAll</span>(<span class="tp">int</span> page, <span class="tp">int</span> pageSize, ...) {
+    <span class="tp">List</span>&lt;<span class="tp">Product</span>&gt; products = <span class="kw">new</span> <span class="tp">ArrayList</span>&lt;&gt;();
+    <span class="tp">List</span>&lt;<span class="tp">Object</span>&gt; params = <span class="kw">new</span> <span class="tp">ArrayList</span>&lt;&gt;();
+    <span class="cm">// ...</span>
+    <span class="kw">return</span> products;  <span class="cm">// Guaranteed to contain only Product objects</span>
+}</pre>
+                </div>
+
+                <p>Common generic types used in our project:</p>
+                <ul>
+                    <li><span class="inline-code">List&lt;Product&gt;</span> &mdash; a list of products</li>
+                    <li><span class="inline-code">List&lt;User&gt;</span> &mdash; a list of users</li>
+                    <li><span class="inline-code">Map&lt;String, Object&gt;</span> &mdash; key-value pairs for JSON responses</li>
+                    <li><span class="inline-code">ArrayList&lt;&gt;</span> &mdash; the diamond operator infers the type</li>
+                </ul>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">LoginServlet.java - Map with generics</span>
+                    </div>
+<pre><span class="cm">// Map&lt;String, Object&gt; means: keys are Strings, values can be any Object</span>
+<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">Object</span>&gt; userResponse = <span class="kw">new</span> <span class="tp">HashMap</span>&lt;&gt;();
+userResponse.<span class="fn">put</span>(<span class="st">"id"</span>, user.<span class="fn">getId</span>());           <span class="cm">// int (auto-boxed to Integer)</span>
+userResponse.<span class="fn">put</span>(<span class="st">"name"</span>, user.<span class="fn">getName</span>());       <span class="cm">// String</span>
+userResponse.<span class="fn">put</span>(<span class="st">"email"</span>, user.<span class="fn">getEmail</span>());     <span class="cm">// String</span>
+userResponse.<span class="fn">put</span>(<span class="st">"active"</span>, user.<span class="fn">isActive</span>());   <span class="cm">// boolean (auto-boxed)</span></pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Generics add type safety to collections. <span class="inline-code">List&lt;Product&gt;</span>
+                        guarantees every element is a Product. The compiler catches type errors before
+                        your code even runs. Always use generics with collections in modern Java.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 1.7 Enums -->
+            <div class="subsection" id="enums">
+                <h3>Enums</h3>
+                <p>
+                    An enum (enumeration) is a special type for a fixed set of constants. Instead of using
+                    strings like "CUSTOMER", "ADMIN" (which you might misspell), enums give you compile-time
+                    safety.
+                </p>
+
+                <p>
+                    In our database, the <span class="inline-code">role</span> column uses a
+                    <strong>MySQL ENUM</strong>:
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">SQL</span>
+                        <span class="code-file">database/schema.sql - users table</span>
+                    </div>
+<pre><span class="kw">CREATE TABLE IF NOT EXISTS</span> users (
+    id              <span class="tp">INT</span>             <span class="kw">AUTO_INCREMENT PRIMARY KEY</span>,
+    name            <span class="tp">VARCHAR</span>(<span class="nm">100</span>)    <span class="kw">NOT NULL</span>,
+    email           <span class="tp">VARCHAR</span>(<span class="nm">150</span>)    <span class="kw">NOT NULL UNIQUE</span>,
+    password_hash   <span class="tp">VARCHAR</span>(<span class="nm">255</span>)    <span class="kw">NOT NULL</span>,
+    <span class="cm">-- MySQL ENUM: column can ONLY hold these exact values</span>
+    role            <span class="tp">ENUM</span>(<span class="st">'CUSTOMER'</span>,<span class="st">'ADMIN'</span>,<span class="st">'SUPERADMIN'</span>) <span class="kw">NOT NULL DEFAULT</span> <span class="st">'CUSTOMER'</span>,
+    <span class="cm">-- ...</span>
+);</pre>
+                </div>
+
+                <p>
+                    In Java, you can also define enums. Here is what it would look like if we used a Java enum
+                    for roles (our project stores them as Strings, but this shows the concept):
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">What a Java enum for roles would look like</span>
+                    </div>
+<pre><span class="cm">// Java enum - a fixed set of constants</span>
+<span class="kw">public enum</span> <span class="tp">Role</span> {
+    CUSTOMER,
+    ADMIN,
+    SUPERADMIN
+}
+
+<span class="cm">// Usage:</span>
+<span class="tp">Role</span> role = <span class="tp">Role</span>.ADMIN;
+<span class="kw">if</span> (role == <span class="tp">Role</span>.SUPERADMIN) {
+    <span class="cm">// grant full access</span>
+}</pre>
+                </div>
+
+                <p>
+                    In our actual code, we compare role strings directly, which the filters use to check
+                    permissions:
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">AdminFilter.java - checking role</span>
+                    </div>
+<pre><span class="tp">User</span> user = (<span class="tp">User</span>) session.<span class="fn">getAttribute</span>(<span class="st">"user"</span>);
+<span class="tp">String</span> role = user.<span class="fn">getRole</span>();
+
+<span class="cm">// Check if user is ADMIN or SUPERADMIN</span>
+<span class="kw">if</span> (!<span class="st">"ADMIN"</span>.<span class="fn">equals</span>(role) && !<span class="st">"SUPERADMIN"</span>.<span class="fn">equals</span>(role)) {
+    <span class="tp">JsonUtil</span>.<span class="fn">sendError</span>(response, <span class="nm">403</span>, <span class="st">"Access denied. Admin privileges required."</span>);
+    <span class="kw">return</span>;
+}</pre>
+                </div>
+
+                <table class="concept-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>SQL ENUM</th>
+                            <th>Java enum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Where it lives</td>
+                            <td>Database column definition</td>
+                            <td>Java source file</td>
+                        </tr>
+                        <tr>
+                            <td>Enforcement</td>
+                            <td>DB rejects invalid values on INSERT/UPDATE</td>
+                            <td>Compiler rejects invalid values at compile time</td>
+                        </tr>
+                        <tr>
+                            <td>Read from DB</td>
+                            <td>Returns as String</td>
+                            <td>Need Role.valueOf("ADMIN") to convert</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        The MySQL ENUM on the <span class="inline-code">role</span> column ensures only valid
+                        roles (CUSTOMER, ADMIN, SUPERADMIN) can be stored. In Java, we read these as
+                        Strings and compare with <span class="inline-code">.equals()</span>. Java enums
+                        provide even stronger safety but require conversion when reading from the database.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 2: SERVLETS
+             ============================================================ -->
+        <section class="section" id="section-2">
+            <h2 class="section-heading">
+                <span class="section-num">2</span> Java Web Concepts (Servlets)
+            </h2>
+            <hr class="section-divider">
+
+            <!-- 2.1 What is a Servlet -->
+            <div class="subsection" id="what-is-servlet">
+                <h3>What is a Servlet?</h3>
+                <p>
+                    A <strong>Servlet</strong> is a Java class that handles HTTP requests and generates responses.
+                    It runs inside a <strong>servlet container</strong> (like Apache Tomcat), which manages its
+                    lifecycle and routes incoming web requests to it.
+                </p>
+
+                <div class="analogy">
+                    <div class="analogy-title">Think of it like...</div>
+                    <p>
+                        Tomcat is a restaurant. Servlets are the chefs. When a customer (browser) places
+                        an order (HTTP request), the host (Tomcat) routes it to the right chef (servlet),
+                        who prepares the dish (response) and sends it back.
+                    </p>
+                </div>
+
+                <h4>Servlet Lifecycle</h4>
+                <p>Every servlet goes through three phases:</p>
+                <ol>
+                    <li><strong>init()</strong> &mdash; Called once when the servlet is first loaded. Set up resources here.</li>
+                    <li><strong>service()</strong> &mdash; Called for every incoming request. This dispatches to doGet(), doPost(), etc.</li>
+                    <li><strong>destroy()</strong> &mdash; Called once when the server shuts down. Clean up resources here.</li>
+                </ol>
+
+                <div class="diagram">
+                    <div class="diagram-title">Servlet Lifecycle</div>
+                    <div class="flow-row">
+                        <div class="flow-box slate">Tomcat starts</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box green">init()</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box">service() / doGet() / doPost()</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box red">destroy()</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box slate">Tomcat stops</div>
+                    </div>
+                    <p style="text-align:center; margin-top:12px; font-size:0.8rem; color:#64748B;">
+                        init() runs once &bull; service() runs per request (many times) &bull; destroy() runs once
+                    </p>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        A servlet is the core building block of Java web applications. Tomcat creates it
+                        once, sends all matching requests to it, and destroys it when the server shuts down.
+                        You write the logic; Tomcat handles the networking.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2.2 HttpServlet -->
+            <div class="subsection" id="httpservlet">
+                <h3>HttpServlet</h3>
+                <p>
+                    <span class="inline-code">HttpServlet</span> is the base class you extend when writing a servlet.
+                    It provides methods for each HTTP method: <span class="inline-code">doGet()</span>,
+                    <span class="inline-code">doPost()</span>, <span class="inline-code">doPut()</span>,
+                    <span class="inline-code">doDelete()</span>. You override only the ones you need.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">LoginServlet.java - extending HttpServlet</span>
+                    </div>
+<pre><span class="an">@WebServlet</span>(<span class="st">"/api/auth/login"</span>)
+<span class="kw">public class</span> <span class="tp">LoginServlet</span> <span class="kw">extends</span> <span class="tp">HttpServlet</span> {
+
+    <span class="kw">private final</span> <span class="tp">UserDAO</span> userDAO = <span class="kw">new</span> <span class="tp">UserDAO</span>();
+    <span class="kw">private final</span> <span class="tp">CartDAO</span> cartDAO = <span class="kw">new</span> <span class="tp">CartDAO</span>();
+
+    <span class="an">@Override</span>
+    <span class="kw">protected</span> <span class="tp">void</span> <span class="fn">doPost</span>(<span class="tp">HttpServletRequest</span> request,
+                          <span class="tp">HttpServletResponse</span> response) <span class="kw">throws</span> <span class="tp">IOException</span> {
+        <span class="cm">// Handle POST /api/auth/login</span>
+        <span class="cm">// Read email/password from request body</span>
+        <span class="cm">// Verify credentials</span>
+        <span class="cm">// Create session</span>
+        <span class="cm">// Send JSON response</span>
+    }
+}</pre>
+                </div>
+
+                <table class="concept-table">
+                    <thead>
+                        <tr>
+                            <th>HTTP Method</th>
+                            <th>Servlet Method</th>
+                            <th>Typical Use</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>GET</td>
+                            <td><span class="inline-code">doGet()</span></td>
+                            <td>Fetch data (list products, get user info)</td>
+                        </tr>
+                        <tr>
+                            <td>POST</td>
+                            <td><span class="inline-code">doPost()</span></td>
+                            <td>Create data (register, login, place order)</td>
+                        </tr>
+                        <tr>
+                            <td>PUT</td>
+                            <td><span class="inline-code">doPut()</span></td>
+                            <td>Update data (edit product, update profile)</td>
+                        </tr>
+                        <tr>
+                            <td>DELETE</td>
+                            <td><span class="inline-code">doDelete()</span></td>
+                            <td>Remove data (delete from cart, remove review)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Extend <span class="inline-code">HttpServlet</span> and override the method that
+                        matches the HTTP method you want to handle. Login uses doPost() because the
+                        client sends data. Fetching products uses doGet() because the client just wants data.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2.3 @WebServlet -->
+            <div class="subsection" id="webservlet-annotation">
+                <h3>@WebServlet Annotation</h3>
+                <p>
+                    The <span class="inline-code">@WebServlet</span> annotation tells Tomcat which URL
+                    should be handled by this servlet. Without it, Tomcat would not know when to call your code.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">URL mapping with @WebServlet</span>
+                    </div>
+<pre><span class="cm">// When someone visits: http://localhost:8080/shopzone/api/auth/login</span>
+<span class="cm">// Tomcat matches the URL to this servlet:</span>
+<span class="an">@WebServlet</span>(<span class="st">"/api/auth/login"</span>)
+<span class="kw">public class</span> <span class="tp">LoginServlet</span> <span class="kw">extends</span> <span class="tp">HttpServlet</span> {
+    <span class="cm">// This servlet handles ALL requests to /api/auth/login</span>
+}
+
+<span class="cm">// Another example - products might handle multiple URL patterns:</span>
+<span class="an">@WebServlet</span>(urlPatterns = {<span class="st">"/api/products"</span>, <span class="st">"/api/products/*"</span>})
+<span class="kw">public class</span> <span class="tp">ProductServlet</span> <span class="kw">extends</span> <span class="tp">HttpServlet</span> {
+    <span class="cm">// Handles /api/products AND /api/products/samsung-galaxy etc.</span>
+}</pre>
+                </div>
+
+                <p>
+                    The <span class="inline-code">*</span> in <span class="inline-code">/api/products/*</span>
+                    is a wildcard &mdash; it matches any additional path segments. This is how we handle
+                    requests for individual products by their slug.
+                </p>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        <span class="inline-code">@WebServlet</span> maps a URL pattern to your Java class.
+                        Tomcat scans for these annotations at startup and routes requests accordingly.
+                        This replaces the older approach of configuring URLs in web.xml.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2.4 HttpServletRequest -->
+            <div class="subsection" id="request-object">
+                <h3>HttpServletRequest</h3>
+                <p>
+                    The request object contains everything the browser sent: parameters, headers, body data,
+                    session, cookies, and more. Here are the most useful methods from our project:
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">Common request methods used in ShopZone</span>
+                    </div>
+<pre><span class="cm">// Get query parameter: /api/products?category=electronics&amp;page=1</span>
+<span class="tp">String</span> category = request.<span class="fn">getParameter</span>(<span class="st">"category"</span>);  <span class="cm">// "electronics"</span>
+<span class="tp">String</span> page = request.<span class="fn">getParameter</span>(<span class="st">"page"</span>);          <span class="cm">// "1" (always String!)</span>
+
+<span class="cm">// Get path info: /api/products/samsung-galaxy</span>
+<span class="tp">String</span> pathInfo = request.<span class="fn">getPathInfo</span>();  <span class="cm">// "/samsung-galaxy"</span>
+
+<span class="cm">// Get HTTP method</span>
+<span class="tp">String</span> method = request.<span class="fn">getMethod</span>();  <span class="cm">// "GET", "POST", "PUT", etc.</span>
+
+<span class="cm">// Get the session (for logged-in user info)</span>
+<span class="tp">HttpSession</span> session = request.<span class="fn">getSession</span>(<span class="kw">false</span>);  <span class="cm">// false = don't create new</span>
+
+<span class="cm">// Read JSON request body (POST/PUT requests)</span>
+<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">Object</span>&gt; body = <span class="tp">JsonUtil</span>.<span class="fn">parseRequestBody</span>(request);
+<span class="tp">String</span> email = (<span class="tp">String</span>) body.<span class="fn">get</span>(<span class="st">"email"</span>);</pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        <span class="inline-code">HttpServletRequest</span> is your window into what the
+                        client sent. Use <span class="inline-code">getParameter()</span> for query strings,
+                        <span class="inline-code">getPathInfo()</span> for URL segments, and read the body
+                        for POST/PUT data.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2.5 HttpServletResponse -->
+            <div class="subsection" id="response-object">
+                <h3>HttpServletResponse</h3>
+                <p>
+                    The response object is how you send data back to the browser. You set the content type,
+                    status code, and write the response body.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">Sending responses in ShopZone</span>
+                    </div>
+<pre><span class="cm">// Set content type to JSON (our API always returns JSON)</span>
+response.<span class="fn">setContentType</span>(<span class="st">"application/json"</span>);
+response.<span class="fn">setCharacterEncoding</span>(<span class="st">"UTF-8"</span>);
+
+<span class="cm">// Set HTTP status code</span>
+response.<span class="fn">setStatus</span>(<span class="nm">200</span>);  <span class="cm">// OK</span>
+response.<span class="fn">setStatus</span>(<span class="nm">401</span>);  <span class="cm">// Unauthorized</span>
+response.<span class="fn">setStatus</span>(<span class="nm">404</span>);  <span class="cm">// Not Found</span>
+
+<span class="cm">// Write JSON to the response body</span>
+response.<span class="fn">getWriter</span>().<span class="fn">write</span>(<span class="tp">JsonUtil</span>.<span class="fn">successJson</span>(<span class="st">"Login successful."</span>));
+
+<span class="cm">// Or send an error (our JsonUtil helper does all the above in one call)</span>
+<span class="tp">JsonUtil</span>.<span class="fn">sendError</span>(response, <span class="nm">401</span>, <span class="st">"Invalid email or password."</span>);</pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Always set <span class="inline-code">setContentType("application/json")</span> when
+                        returning JSON. Use meaningful HTTP status codes (200 for success, 4xx for client
+                        errors, 500 for server errors). Our JsonUtil helper class wraps this into clean
+                        one-line calls.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2.6 Request-Response Cycle -->
+            <div class="subsection" id="request-response-cycle">
+                <h3>Request-Response Cycle</h3>
+                <p>Here is what happens when a user clicks "Login" in our app:</p>
+
+                <div class="diagram">
+                    <div class="diagram-title">HTTP Request-Response Cycle</div>
+                    <div class="flow-row">
+                        <div class="flow-box purple">Browser<br><small>fetch('/api/auth/login')</small></div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box slate">HTTP Request<br><small>POST + JSON body</small></div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box orange">Tomcat<br><small>Matches URL pattern</small></div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box">LoginServlet<br><small>doPost() runs</small></div>
+                    </div>
+                    <div style="text-align:center; padding:10px 0;">
+                        <span class="flow-arrow" style="font-size:2rem;">&darr;</span>
+                    </div>
+                    <div class="flow-row">
+                        <div class="flow-box purple">Browser<br><small>Updates UI</small></div>
+                        <span class="flow-arrow">&larr;</span>
+                        <div class="flow-box slate">HTTP Response<br><small>200 + JSON</small></div>
+                        <span class="flow-arrow">&larr;</span>
+                        <div class="flow-box orange">Tomcat<br><small>Sends response</small></div>
+                        <span class="flow-arrow">&larr;</span>
+                        <div class="flow-box green">JSON Built<br><small>{success: true}</small></div>
+                    </div>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Every web interaction is a request-response cycle. The browser sends a request,
+                        Tomcat routes it, the servlet processes it and returns a response. This happens
+                        for every click, form submission, or API call.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 3: FILTERS
+             ============================================================ -->
+        <section class="section" id="section-3">
+            <h2 class="section-heading">
+                <span class="section-num">3</span> Filters
+            </h2>
+            <hr class="section-divider">
+
+            <!-- 3.1 What are Filters -->
+            <div class="subsection" id="what-are-filters">
+                <h3>What are Filters?</h3>
+                <p>
+                    Filters intercept requests <strong>before</strong> they reach a servlet and can also
+                    process responses <strong>after</strong> the servlet runs. They are perfect for
+                    cross-cutting concerns like authentication, logging, and CORS headers.
+                </p>
+
+                <div class="analogy">
+                    <div class="analogy-title">Think of it like...</div>
+                    <p>
+                        A filter is like a security guard at a building entrance. Before you reach the
+                        office (servlet), the guard checks your ID (authentication). If your ID is valid,
+                        you pass through. If not, you are turned away &mdash; the office never even knows
+                        you tried to visit.
+                    </p>
+                </div>
+
+                <div class="diagram">
+                    <div class="diagram-title">Filter Chain</div>
+                    <div class="flow-row">
+                        <div class="flow-box purple">Request</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box orange">CorsFilter</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box red">AuthFilter</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box red">AdminFilter</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box green">Servlet</div>
+                    </div>
+                    <p style="text-align:center; margin-top:12px; font-size:0.8rem; color:#64748B;">
+                        Each filter can pass the request along OR block it and send an error response
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3.2 @WebFilter -->
+            <div class="subsection" id="webfilter-annotation">
+                <h3>@WebFilter Annotation</h3>
+                <p>
+                    Just like <span class="inline-code">@WebServlet</span> maps URLs to servlets,
+                    <span class="inline-code">@WebFilter</span> maps URL patterns to filters.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">AuthFilter.java - protecting API endpoints</span>
+                    </div>
+<pre><span class="cm">// This filter runs for ALL requests to cart, orders, user, reviews, wishlist</span>
+<span class="an">@WebFilter</span>(urlPatterns = {
+    <span class="st">"/api/cart/*"</span>,
+    <span class="st">"/api/orders/*"</span>,
+    <span class="st">"/api/user/*"</span>,
+    <span class="st">"/api/reviews/*"</span>,
+    <span class="st">"/api/wishlist/*"</span>
+})
+<span class="kw">public class</span> <span class="tp">AuthFilter</span> <span class="kw">implements</span> <span class="tp">Filter</span> {
+    <span class="cm">// ...</span>
+}</pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        <span class="inline-code">@WebFilter</span> uses the same URL pattern syntax as
+                        <span class="inline-code">@WebServlet</span>. The wildcard <span class="inline-code">/*</span>
+                        means "this URL and everything under it." You can specify multiple patterns.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3.3 FilterChain -->
+            <div class="subsection" id="filter-chain">
+                <h3>FilterChain</h3>
+                <p>
+                    The <span class="inline-code">FilterChain</span> object is what connects filters together.
+                    Calling <span class="inline-code">chain.doFilter()</span> passes the request to the next
+                    filter in the chain (or to the servlet if there are no more filters). If you
+                    <strong>do not</strong> call it, the request is blocked.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">AuthFilter.java - full implementation</span>
+                    </div>
+<pre><span class="an">@WebFilter</span>(urlPatterns = {<span class="st">"/api/cart/*"</span>, <span class="st">"/api/orders/*"</span>, <span class="st">"/api/user/*"</span>,
+                          <span class="st">"/api/reviews/*"</span>, <span class="st">"/api/wishlist/*"</span>})
+<span class="kw">public class</span> <span class="tp">AuthFilter</span> <span class="kw">implements</span> <span class="tp">Filter</span> {
+
+    <span class="an">@Override</span>
+    <span class="kw">public</span> <span class="tp">void</span> <span class="fn">doFilter</span>(<span class="tp">ServletRequest</span> servletRequest,
+                        <span class="tp">ServletResponse</span> servletResponse,
+                        <span class="tp">FilterChain</span> chain)
+            <span class="kw">throws</span> <span class="tp">IOException</span>, <span class="tp">ServletException</span> {
+
+        <span class="tp">HttpServletRequest</span> request = (<span class="tp">HttpServletRequest</span>) servletRequest;
+        <span class="tp">HttpServletResponse</span> response = (<span class="tp">HttpServletResponse</span>) servletResponse;
+
+        <span class="tp">HttpSession</span> session = request.<span class="fn">getSession</span>(<span class="kw">false</span>);
+
+        <span class="cm">// CHECK: Is there a session with a logged-in user?</span>
+        <span class="kw">if</span> (session == <span class="kw">null</span> || session.<span class="fn">getAttribute</span>(<span class="st">"user"</span>) == <span class="kw">null</span>) {
+            <span class="cm">// BLOCK: Send 401 error, do NOT call chain.doFilter()</span>
+            <span class="tp">JsonUtil</span>.<span class="fn">sendError</span>(response, <span class="nm">401</span>,
+                <span class="st">"Authentication required. Please log in."</span>);
+            <span class="kw">return</span>;  <span class="cm">// &lt;-- Request stops here. Servlet never runs.</span>
+        }
+
+        <span class="cm">// PASS: User is logged in, continue to the next filter/servlet</span>
+        chain.<span class="fn">doFilter</span>(servletRequest, servletResponse);
+    }
+}</pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        <span class="inline-code">chain.doFilter()</span> is the gatekeeper. Call it to let
+                        the request through. Skip it (return early) to block the request. This is how
+                        authentication works: no session = no entry.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3.4 Our Auth Filters -->
+            <div class="subsection" id="our-auth-filters">
+                <h3>Our Auth Filters</h3>
+                <p>ShopZone uses three filters to implement role-based access control:</p>
+
+                <table class="concept-table">
+                    <thead>
+                        <tr>
+                            <th>Filter</th>
+                            <th>URL Pattern</th>
+                            <th>What it Checks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="inline-code">AuthFilter</span></td>
+                            <td>/api/cart/*, /api/orders/*, /api/user/*, /api/reviews/*, /api/wishlist/*</td>
+                            <td>User is logged in (any role)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">AdminFilter</span></td>
+                            <td>/api/admin/*</td>
+                            <td>User is ADMIN or SUPERADMIN</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">SuperAdminFilter</span></td>
+                            <td>/api/superadmin/*</td>
+                            <td>User is SUPERADMIN only</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">CorsFilter</span></td>
+                            <td>/*</td>
+                            <td>Adds CORS headers (runs on every request)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">AdminFilter.java - role checking</span>
+                    </div>
+<pre><span class="an">@WebFilter</span>(urlPatterns = {<span class="st">"/api/admin/*"</span>})
+<span class="kw">public class</span> <span class="tp">AdminFilter</span> <span class="kw">implements</span> <span class="tp">Filter</span> {
+
+    <span class="an">@Override</span>
+    <span class="kw">public</span> <span class="tp">void</span> <span class="fn">doFilter</span>(<span class="tp">ServletRequest</span> servletRequest,
+                        <span class="tp">ServletResponse</span> servletResponse,
+                        <span class="tp">FilterChain</span> chain) <span class="kw">throws</span> <span class="tp">IOException</span>, <span class="tp">ServletException</span> {
+
+        <span class="tp">HttpServletRequest</span> request = (<span class="tp">HttpServletRequest</span>) servletRequest;
+        <span class="tp">HttpServletResponse</span> response = (<span class="tp">HttpServletResponse</span>) servletResponse;
+
+        <span class="tp">HttpSession</span> session = request.<span class="fn">getSession</span>(<span class="kw">false</span>);
+        <span class="kw">if</span> (session == <span class="kw">null</span> || session.<span class="fn">getAttribute</span>(<span class="st">"user"</span>) == <span class="kw">null</span>) {
+            <span class="tp">JsonUtil</span>.<span class="fn">sendError</span>(response, <span class="nm">403</span>,
+                <span class="st">"Access denied. Admin privileges required."</span>);
+            <span class="kw">return</span>;
+        }
+
+        <span class="cm">// Get the user and check their role</span>
+        <span class="tp">User</span> user = (<span class="tp">User</span>) session.<span class="fn">getAttribute</span>(<span class="st">"user"</span>);
+        <span class="tp">String</span> role = user.<span class="fn">getRole</span>();
+
+        <span class="kw">if</span> (!<span class="st">"ADMIN"</span>.<span class="fn">equals</span>(role) && !<span class="st">"SUPERADMIN"</span>.<span class="fn">equals</span>(role)) {
+            <span class="tp">JsonUtil</span>.<span class="fn">sendError</span>(response, <span class="nm">403</span>,
+                <span class="st">"Access denied. Admin privileges required."</span>);
+            <span class="kw">return</span>;
+        }
+
+        chain.<span class="fn">doFilter</span>(servletRequest, servletResponse);
+    }
+}</pre>
+                </div>
+
+                <p>
+                    <strong>Filter ordering:</strong> Servlet containers do not guarantee the execution order
+                    of filters defined with annotations. For our project, the CORS filter runs on all requests
+                    (<span class="inline-code">/*</span>), then the more specific auth filters run based on
+                    URL match. If you need strict ordering, you can configure it in
+                    <span class="inline-code">web.xml</span>.
+                </p>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Our three auth filters form a layered security system. AuthFilter ensures login,
+                        AdminFilter checks for admin role, SuperAdminFilter restricts to super admins only.
+                        Each filter is simple and focused on one job.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 4: SESSIONS & AUTHENTICATION
+             ============================================================ -->
+        <section class="section" id="section-4">
+            <h2 class="section-heading">
+                <span class="section-num">4</span> Sessions &amp; Authentication
+            </h2>
+            <hr class="section-divider">
+
+            <!-- 4.1 HTTP is Stateless -->
+            <div class="subsection" id="http-stateless">
+                <h3>HTTP is Stateless</h3>
+                <p>
+                    HTTP does not remember anything between requests. Each time your browser talks to
+                    the server, it is a fresh conversation. The server has no idea who you are or that
+                    you logged in a second ago.
+                </p>
+
+                <div class="analogy">
+                    <div class="analogy-title">Think of it like...</div>
+                    <p>
+                        Imagine a shopkeeper with no memory. Every time you walk in, they ask
+                        "Who are you?" even though you were just there 5 seconds ago. That is HTTP.
+                        Sessions are like giving you a membership card &mdash; you show it each visit,
+                        and the shopkeeper looks up your info from their records.
+                    </p>
+                </div>
+
+                <p>
+                    This is why we need <strong>sessions</strong>. When you log in, the server creates a
+                    session (a chunk of server-side memory), assigns it a unique ID, and sends that ID
+                    to the browser as a cookie. The browser sends the cookie back with every request,
+                    and the server uses it to look up your session data.
+                </p>
+            </div>
+
+            <!-- 4.2 HttpSession -->
+            <div class="subsection" id="httpsession">
+                <h3>HttpSession</h3>
+                <p>
+                    Java's <span class="inline-code">HttpSession</span> object stores data that persists
+                    across multiple requests from the same user. Key methods:
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">Session operations</span>
+                    </div>
+<pre><span class="cm">// Create or get existing session</span>
+<span class="tp">HttpSession</span> session = request.<span class="fn">getSession</span>(<span class="kw">true</span>);   <span class="cm">// true = create if none exists</span>
+<span class="tp">HttpSession</span> session = request.<span class="fn">getSession</span>(<span class="kw">false</span>);  <span class="cm">// false = return null if none</span>
+
+<span class="cm">// Store data in the session</span>
+session.<span class="fn">setAttribute</span>(<span class="st">"user"</span>, userObject);     <span class="cm">// Store the logged-in user</span>
+session.<span class="fn">setAttribute</span>(<span class="st">"cartCount"</span>, <span class="nm">5</span>);        <span class="cm">// Store cart item count</span>
+
+<span class="cm">// Read data from the session</span>
+<span class="tp">User</span> user = (<span class="tp">User</span>) session.<span class="fn">getAttribute</span>(<span class="st">"user"</span>);
+<span class="tp">int</span> count = (<span class="tp">int</span>) session.<span class="fn">getAttribute</span>(<span class="st">"cartCount"</span>);
+
+<span class="cm">// Destroy the session (logout)</span>
+session.<span class="fn">invalidate</span>();  <span class="cm">// Removes all data, session is gone</span></pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Sessions are server-side storage linked to a browser via a cookie (JSESSIONID).
+                        Use <span class="inline-code">setAttribute()</span> to save data and
+                        <span class="inline-code">getAttribute()</span> to retrieve it on later requests.
+                        Call <span class="inline-code">invalidate()</span> on logout.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 4.3 Login Flow -->
+            <div class="subsection" id="login-flow">
+                <h3>How Our Login Works</h3>
+                <p>Here is the complete login flow from our LoginServlet:</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">LoginServlet.java - complete doPost()</span>
+                    </div>
+<pre><span class="an">@WebServlet</span>(<span class="st">"/api/auth/login"</span>)
+<span class="kw">public class</span> <span class="tp">LoginServlet</span> <span class="kw">extends</span> <span class="tp">HttpServlet</span> {
+
+    <span class="kw">private final</span> <span class="tp">UserDAO</span> userDAO = <span class="kw">new</span> <span class="tp">UserDAO</span>();
+    <span class="kw">private final</span> <span class="tp">CartDAO</span> cartDAO = <span class="kw">new</span> <span class="tp">CartDAO</span>();
+
+    <span class="an">@Override</span>
+    <span class="kw">protected</span> <span class="tp">void</span> <span class="fn">doPost</span>(<span class="tp">HttpServletRequest</span> request,
+                          <span class="tp">HttpServletResponse</span> response) <span class="kw">throws</span> <span class="tp">IOException</span> {
+
+        <span class="cm">// Step 1: Parse the JSON request body</span>
+        <span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">Object</span>&gt; body = <span class="tp">JsonUtil</span>.<span class="fn">parseRequestBody</span>(request);
+        <span class="tp">String</span> email = (<span class="tp">String</span>) body.<span class="fn">get</span>(<span class="st">"email"</span>);
+        <span class="tp">String</span> password = (<span class="tp">String</span>) body.<span class="fn">get</span>(<span class="st">"password"</span>);
+
+        <span class="cm">// Step 2: Validate input</span>
+        <span class="kw">if</span> (email == <span class="kw">null</span> || password == <span class="kw">null</span>) {
+            <span class="tp">JsonUtil</span>.<span class="fn">sendError</span>(response, <span class="nm">400</span>, <span class="st">"Email and password are required."</span>);
+            <span class="kw">return</span>;
+        }
+
+        <span class="cm">// Step 3: Look up user in database</span>
+        <span class="tp">User</span> user = userDAO.<span class="fn">findByEmail</span>(email);
+        <span class="kw">if</span> (user == <span class="kw">null</span>) {
+            <span class="tp">JsonUtil</span>.<span class="fn">sendError</span>(response, <span class="nm">401</span>, <span class="st">"Invalid email or password."</span>);
+            <span class="kw">return</span>;
+        }
+
+        <span class="cm">// Step 4: Verify password with BCrypt</span>
+        <span class="kw">if</span> (!<span class="tp">PasswordUtil</span>.<span class="fn">checkPassword</span>(password, user.<span class="fn">getPasswordHash</span>())) {
+            <span class="tp">JsonUtil</span>.<span class="fn">sendError</span>(response, <span class="nm">401</span>, <span class="st">"Invalid email or password."</span>);
+            <span class="kw">return</span>;
+        }
+
+        <span class="cm">// Step 5: Create session and store user</span>
+        <span class="tp">HttpSession</span> session = request.<span class="fn">getSession</span>(<span class="kw">true</span>);
+        session.<span class="fn">setAttribute</span>(<span class="st">"user"</span>, user);
+        session.<span class="fn">setAttribute</span>(<span class="st">"cartCount"</span>, cartDAO.<span class="fn">getCartCount</span>(user.<span class="fn">getId</span>()));
+
+        <span class="cm">// Step 6: Send success response with user data</span>
+        <span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">Object</span>&gt; result = <span class="kw">new</span> <span class="tp">HashMap</span>&lt;&gt;();
+        result.<span class="fn">put</span>(<span class="st">"success"</span>, <span class="kw">true</span>);
+        result.<span class="fn">put</span>(<span class="st">"message"</span>, <span class="st">"Login successful."</span>);
+        <span class="tp">JsonUtil</span>.<span class="fn">sendJsonResponse</span>(response, <span class="nm">200</span>, result);
+    }
+}</pre>
+                </div>
+
+                <div class="diagram">
+                    <div class="diagram-title">Login Flow Diagram</div>
+                    <div class="flow-row">
+                        <div class="flow-box purple">Browser sends<br>email + password</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box">LoginServlet<br>receives POST</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box green">UserDAO<br>finds user by email</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box orange">PasswordUtil<br>verifies BCrypt hash</div>
+                    </div>
+                    <div style="text-align:center; padding:10px 0;">
+                        <span class="flow-arrow" style="font-size:2rem;">&darr;</span>
+                    </div>
+                    <div class="flow-row">
+                        <div class="flow-box purple">Browser stores<br>session cookie</div>
+                        <span class="flow-arrow">&larr;</span>
+                        <div class="flow-box slate">Response with<br>JSESSIONID cookie</div>
+                        <span class="flow-arrow">&larr;</span>
+                        <div class="flow-box">Session created<br>user stored in session</div>
+                    </div>
+                </div>
+
+                <p>
+                    <strong>Session timeout:</strong> By default, Tomcat sessions expire after 30 minutes of
+                    inactivity. You can configure this in <span class="inline-code">web.xml</span> or
+                    programmatically with <span class="inline-code">session.setMaxInactiveInterval(seconds)</span>.
+                </p>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Our login flow: parse credentials &rarr; find user in DB &rarr; verify password
+                        with BCrypt &rarr; create session &rarr; store user object &rarr; respond.
+                        Every subsequent request carries the JSESSIONID cookie automatically.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 5: DATABASE CONCEPTS (JDBC)
+             ============================================================ -->
+        <section class="section" id="section-5">
+            <h2 class="section-heading">
+                <span class="section-num">5</span> Database Concepts (JDBC)
+            </h2>
+            <hr class="section-divider">
+
+            <!-- 5.1 What is JDBC -->
+            <div class="subsection" id="what-is-jdbc">
+                <h3>What is JDBC?</h3>
+                <p>
+                    <strong>JDBC</strong> (Java Database Connectivity) is Java's standard API for connecting
+                    to databases. It provides a universal interface &mdash; the same Java code works with
+                    MySQL, PostgreSQL, Oracle, and more. You just swap the driver.
+                </p>
+
+                <div class="analogy">
+                    <div class="analogy-title">Think of it like...</div>
+                    <p>
+                        JDBC is like a universal remote control. Your Java code presses "query" and
+                        JDBC translates it into whatever language (protocol) your specific database speaks.
+                        The driver (like <span class="inline-code">mysql-connector-java</span>) is the
+                        adapter for each brand.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 5.2 DriverManager and Connection -->
+            <div class="subsection" id="driver-connection">
+                <h3>DriverManager and Connection</h3>
+                <p>
+                    To talk to a database, you need a <span class="inline-code">Connection</span> object.
+                    <span class="inline-code">DriverManager</span> creates one using a JDBC URL, username,
+                    and password.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">com/ecommerce/dao/DBConnection.java</span>
+                    </div>
+<pre><span class="kw">public class</span> <span class="tp">DBConnection</span> {
+
+    <span class="kw">private static final</span> <span class="tp">String</span> URL =
+        <span class="st">"jdbc:mysql://localhost:3306/shopzone_db"</span>;
+    <span class="kw">private static final</span> <span class="tp">String</span> USER = <span class="st">"root"</span>;
+    <span class="kw">private static final</span> <span class="tp">String</span> PASSWORD = <span class="st">"root"</span>;
+
+    <span class="cm">// Static initializer block - runs once when class is loaded</span>
+    <span class="kw">static</span> {
+        <span class="kw">try</span> {
+            <span class="cm">// Load the MySQL JDBC driver into memory</span>
+            <span class="tp">Class</span>.<span class="fn">forName</span>(<span class="st">"com.mysql.cj.jdbc.Driver"</span>);
+        } <span class="kw">catch</span> (<span class="tp">ClassNotFoundException</span> e) {
+            <span class="kw">throw new</span> <span class="tp">RuntimeException</span>(<span class="st">"MySQL JDBC Driver not found"</span>, e);
+        }
+    }
+
+    <span class="kw">private</span> <span class="fn">DBConnection</span>() {
+        <span class="cm">// Private constructor - prevent instantiation</span>
+    }
+
+    <span class="cm">// Every call returns a fresh connection</span>
+    <span class="kw">public static</span> <span class="tp">Connection</span> <span class="fn">getConnection</span>() <span class="kw">throws</span> <span class="tp">SQLException</span> {
+        <span class="kw">return</span> <span class="tp">DriverManager</span>.<span class="fn">getConnection</span>(URL, USER, PASSWORD);
+    }
+}</pre>
+                </div>
+
+                <p>The JDBC URL anatomy:</p>
+                <ul>
+                    <li><span class="inline-code">jdbc:mysql://</span> &mdash; Protocol (JDBC connecting to MySQL)</li>
+                    <li><span class="inline-code">localhost:3306</span> &mdash; Host and port (MySQL default port)</li>
+                    <li><span class="inline-code">/shopzone_db</span> &mdash; Database name</li>
+                </ul>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        <span class="inline-code">DBConnection</span> is our central connection factory.
+                        Every DAO calls <span class="inline-code">DBConnection.getConnection()</span> when
+                        it needs to talk to the database. The driver is loaded once in the static block.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 5.3 PreparedStatement vs Statement -->
+            <div class="subsection" id="prepared-statement">
+                <h3>PreparedStatement vs Statement</h3>
+                <p>
+                    This is one of the <strong>most important</strong> security concepts. Never build SQL
+                    queries by concatenating user input into strings. Use
+                    <span class="inline-code">PreparedStatement</span> instead.
+                </p>
+
+                <div class="warning-box">
+                    <div class="warning-title">DANGER: SQL Injection</div>
+                    <p>
+                        String concatenation in SQL allows attackers to inject malicious SQL code.
+                        This is one of the most common and devastating web vulnerabilities.
+                    </p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">VULNERABLE Code (NEVER do this!)</span>
+                    </div>
+<pre><span class="cm">// BAD! User input goes directly into the SQL string</span>
+<span class="tp">String</span> email = request.<span class="fn">getParameter</span>(<span class="st">"email"</span>);
+<span class="tp">String</span> sql = <span class="st">"SELECT * FROM users WHERE email = '"</span> + email + <span class="st">"'"</span>;
+<span class="tp">Statement</span> stmt = conn.<span class="fn">createStatement</span>();
+<span class="tp">ResultSet</span> rs = stmt.<span class="fn">executeQuery</span>(sql);
+
+<span class="cm">// If attacker enters: ' OR '1'='1</span>
+<span class="cm">// The SQL becomes: SELECT * FROM users WHERE email = '' OR '1'='1'</span>
+<span class="cm">// This returns ALL users! The attacker sees everyone's data.</span></pre>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">SAFE Code (how we do it in ShopZone)</span>
+                    </div>
+<pre><span class="cm">// GOOD! PreparedStatement separates SQL from data</span>
+<span class="tp">String</span> sql = <span class="st">"SELECT * FROM users WHERE email = ?"</span>;  <span class="cm">// ? is a placeholder</span>
+<span class="tp">PreparedStatement</span> ps = conn.<span class="fn">prepareStatement</span>(sql);
+ps.<span class="fn">setString</span>(<span class="nm">1</span>, email);  <span class="cm">// Safely sets the value, escapes special chars</span>
+<span class="tp">ResultSet</span> rs = ps.<span class="fn">executeQuery</span>();
+
+<span class="cm">// If attacker enters: ' OR '1'='1</span>
+<span class="cm">// PreparedStatement treats it as a literal string, not SQL code</span>
+<span class="cm">// The query searches for an email literally containing: ' OR '1'='1</span>
+<span class="cm">// No results. Attack failed.</span></pre>
+                </div>
+
+                <p>Here is how our actual UserDAO uses PreparedStatement:</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">UserDAO.java - findByEmail()</span>
+                    </div>
+<pre><span class="kw">public</span> <span class="tp">User</span> <span class="fn">findByEmail</span>(<span class="tp">String</span> email) {
+    <span class="tp">String</span> sql = <span class="st">"SELECT * FROM users WHERE email = ?"</span>;
+    <span class="kw">try</span> (<span class="tp">Connection</span> conn = <span class="tp">DBConnection</span>.<span class="fn">getConnection</span>();
+         <span class="tp">PreparedStatement</span> ps = conn.<span class="fn">prepareStatement</span>(sql)) {
+        ps.<span class="fn">setString</span>(<span class="nm">1</span>, email);  <span class="cm">// Bind the parameter safely</span>
+        <span class="kw">try</span> (<span class="tp">ResultSet</span> rs = ps.<span class="fn">executeQuery</span>()) {
+            <span class="kw">if</span> (rs.<span class="fn">next</span>()) {
+                <span class="kw">return</span> <span class="fn">mapRow</span>(rs);
+            }
+        }
+    } <span class="kw">catch</span> (<span class="tp">SQLException</span> e) {
+        e.<span class="fn">printStackTrace</span>();
+    }
+    <span class="kw">return null</span>;
+}</pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        <strong>Always use PreparedStatement.</strong> Use <span class="inline-code">?</span>
+                        placeholders for all user input, then bind values with
+                        <span class="inline-code">ps.setString()</span>,
+                        <span class="inline-code">ps.setInt()</span>, etc. This prevents SQL injection
+                        entirely. Every single query in our project uses PreparedStatement.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 5.4 ResultSet -->
+            <div class="subsection" id="result-set">
+                <h3>ResultSet</h3>
+                <p>
+                    A <span class="inline-code">ResultSet</span> is the result of a database query.
+                    It is like a cursor that points to one row at a time. You call
+                    <span class="inline-code">rs.next()</span> to move to the next row and read columns
+                    with type-specific methods.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">ProductDAO.java - mapRow() reads a ResultSet row</span>
+                    </div>
+<pre><span class="kw">private</span> <span class="tp">Product</span> <span class="fn">mapRow</span>(<span class="tp">ResultSet</span> rs) <span class="kw">throws</span> <span class="tp">SQLException</span> {
+    <span class="tp">Product</span> product = <span class="kw">new</span> <span class="tp">Product</span>();
+    product.<span class="fn">setId</span>(rs.<span class="fn">getInt</span>(<span class="st">"id"</span>));                 <span class="cm">// Read int column</span>
+    product.<span class="fn">setName</span>(rs.<span class="fn">getString</span>(<span class="st">"name"</span>));           <span class="cm">// Read string column</span>
+    product.<span class="fn">setPrice</span>(rs.<span class="fn">getDouble</span>(<span class="st">"price"</span>));        <span class="cm">// Read double column</span>
+    product.<span class="fn">setFeatured</span>(rs.<span class="fn">getBoolean</span>(<span class="st">"is_featured"</span>)); <span class="cm">// Read boolean column</span>
+    product.<span class="fn">setCreatedAt</span>(rs.<span class="fn">getTimestamp</span>(<span class="st">"created_at"</span>)); <span class="cm">// Read timestamp</span>
+    <span class="kw">return</span> product;
+}
+
+<span class="cm">// Reading multiple rows:</span>
+<span class="tp">ResultSet</span> rs = ps.<span class="fn">executeQuery</span>();
+<span class="kw">while</span> (rs.<span class="fn">next</span>()) {        <span class="cm">// Move to next row; returns false when done</span>
+    products.<span class="fn">add</span>(<span class="fn">mapRow</span>(rs));  <span class="cm">// Process each row</span>
+}
+
+<span class="cm">// Reading a single row:</span>
+<span class="kw">if</span> (rs.<span class="fn">next</span>()) {            <span class="cm">// Only care about the first row</span>
+    <span class="kw">return</span> <span class="fn">mapRow</span>(rs);
+}</pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        ResultSet reads database results row by row. Use
+                        <span class="inline-code">while(rs.next())</span> for multiple rows and
+                        <span class="inline-code">if(rs.next())</span> for single results. Column values
+                        are read with typed methods like <span class="inline-code">getInt()</span>,
+                        <span class="inline-code">getString()</span>, <span class="inline-code">getDouble()</span>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 5.5 Try-with-resources -->
+            <div class="subsection" id="try-with-resources">
+                <h3>Try-With-Resources</h3>
+                <p>
+                    Database connections, statements, and result sets are all <strong>resources</strong> that
+                    must be closed when you are done. Forgetting to close them causes
+                    <strong>resource leaks</strong> &mdash; your app eventually runs out of connections
+                    and crashes.
+                </p>
+
+                <p>
+                    Java 7 introduced <strong>try-with-resources</strong>, which automatically closes
+                    resources when the try block exits, even if an exception occurs. Any object that
+                    implements the <span class="inline-code">AutoCloseable</span> interface can be used here.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">Try-with-resources pattern (used everywhere in our DAOs)</span>
+                    </div>
+<pre><span class="cm">// Resources declared in the try() parentheses are AUTO-CLOSED</span>
+<span class="kw">try</span> (<span class="tp">Connection</span> conn = <span class="tp">DBConnection</span>.<span class="fn">getConnection</span>();       <span class="cm">// 1. Opened</span>
+     <span class="tp">PreparedStatement</span> ps = conn.<span class="fn">prepareStatement</span>(sql)) {  <span class="cm">// 2. Opened</span>
+
+    ps.<span class="fn">setInt</span>(<span class="nm">1</span>, id);
+    <span class="kw">try</span> (<span class="tp">ResultSet</span> rs = ps.<span class="fn">executeQuery</span>()) {               <span class="cm">// 3. Opened</span>
+        <span class="kw">if</span> (rs.<span class="fn">next</span>()) {
+            <span class="kw">return</span> <span class="fn">mapRow</span>(rs);
+        }
+    }  <span class="cm">// 3. ResultSet auto-closed here</span>
+
+} <span class="kw">catch</span> (<span class="tp">SQLException</span> e) {
+    e.<span class="fn">printStackTrace</span>();
+}  <span class="cm">// 2. PreparedStatement auto-closed here</span>
+   <span class="cm">// 1. Connection auto-closed here</span></pre>
+                </div>
+
+                <p>Compare with the old way (before Java 7):</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">Old way - manual closing (messy and error-prone)</span>
+                    </div>
+<pre><span class="tp">Connection</span> conn = <span class="kw">null</span>;
+<span class="tp">PreparedStatement</span> ps = <span class="kw">null</span>;
+<span class="tp">ResultSet</span> rs = <span class="kw">null</span>;
+<span class="kw">try</span> {
+    conn = <span class="tp">DBConnection</span>.<span class="fn">getConnection</span>();
+    ps = conn.<span class="fn">prepareStatement</span>(sql);
+    rs = ps.<span class="fn">executeQuery</span>();
+    <span class="cm">// ... use results</span>
+} <span class="kw">catch</span> (<span class="tp">SQLException</span> e) {
+    e.<span class="fn">printStackTrace</span>();
+} <span class="kw">finally</span> {
+    <span class="cm">// Must close each one, in reverse order, checking for null</span>
+    <span class="kw">if</span> (rs != <span class="kw">null</span>) <span class="kw">try</span> { rs.<span class="fn">close</span>(); } <span class="kw">catch</span> (<span class="tp">SQLException</span> e) {}
+    <span class="kw">if</span> (ps != <span class="kw">null</span>) <span class="kw">try</span> { ps.<span class="fn">close</span>(); } <span class="kw">catch</span> (<span class="tp">SQLException</span> e) {}
+    <span class="kw">if</span> (conn != <span class="kw">null</span>) <span class="kw">try</span> { conn.<span class="fn">close</span>(); } <span class="kw">catch</span> (<span class="tp">SQLException</span> e) {}
+}</pre>
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-title">Production Tip</div>
+                    <p>
+                        In production, you would use a <strong>connection pool</strong> (like HikariCP or
+                        Tomcat DBCP) instead of creating a new connection per query. A pool keeps a set of
+                        pre-opened connections and lends them out, drastically improving performance.
+                        Our project uses direct connections for simplicity.
+                    </p>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Try-with-resources guarantees that Connection, PreparedStatement, and ResultSet are
+                        closed automatically. This prevents resource leaks. Every DAO method in our project
+                        uses this pattern &mdash; look for the <span class="inline-code">try (...) { }</span>
+                        syntax with resources in the parentheses.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 6: DESIGN PATTERNS
+             ============================================================ -->
+        <section class="section" id="section-6">
+            <h2 class="section-heading">
+                <span class="section-num">6</span> Design Patterns Used
+            </h2>
+            <hr class="section-divider">
+
+            <!-- 6.1 MVC Pattern -->
+            <div class="subsection" id="mvc-pattern">
+                <h3>MVC Pattern (Model-View-Controller)</h3>
+                <p>
+                    MVC separates your application into three distinct layers, each with a clear responsibility.
+                    This makes the code easier to understand, test, and maintain.
+                </p>
+
+                <div class="diagram">
+                    <div class="diagram-title">MVC Architecture in ShopZone</div>
+                    <div class="mvc-diagram">
+                        <div class="mvc-box model">
+                            <h4>Model</h4>
+                            <p>Product.java, User.java<br>Order.java, etc.</p>
+                            <p style="margin-top:6px; opacity:0.8;">(POJOs - data structures)</p>
+                        </div>
+                        <div class="mvc-arrow">&harr;</div>
+                        <div class="mvc-box controller">
+                            <h4>Controller</h4>
+                            <p>LoginServlet.java<br>ProductServlet.java</p>
+                            <p style="margin-top:6px; opacity:0.8;">(Servlets - handle requests)</p>
+                        </div>
+                        <div class="mvc-arrow">&harr;</div>
+                        <div class="mvc-box view">
+                            <h4>View</h4>
+                            <p>HTML pages<br>JavaScript renders data</p>
+                            <p style="margin-top:6px; opacity:0.8;">(What the user sees)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <ul>
+                    <li><strong>Model:</strong> Java classes that represent data (Product, User, Order). Also called POJOs (Plain Old Java Objects). They do not know about HTTP or HTML.</li>
+                    <li><strong>Controller:</strong> Servlets that receive HTTP requests, call DAOs to get/save data, and send back JSON responses.</li>
+                    <li><strong>View:</strong> HTML pages and JavaScript that render the data in the browser. Our frontend fetches JSON from the API and builds the UI dynamically.</li>
+                </ul>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        MVC keeps each layer focused on one thing. Models hold data, controllers handle
+                        logic, views display it. You can change the UI without touching the database code,
+                        or switch databases without changing the UI.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 6.2 DAO Pattern -->
+            <div class="subsection" id="dao-pattern">
+                <h3>DAO Pattern (Data Access Object)</h3>
+                <p>
+                    The DAO pattern separates database logic from business logic. Instead of writing SQL
+                    inside your servlet, you delegate it to a dedicated DAO class. This keeps servlets
+                    clean and makes database code reusable.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">Without DAO (messy - SQL in servlet)</span>
+                    </div>
+<pre><span class="cm">// BAD: SQL directly in the servlet</span>
+<span class="kw">protected</span> <span class="tp">void</span> <span class="fn">doGet</span>(<span class="tp">HttpServletRequest</span> req, <span class="tp">HttpServletResponse</span> resp) {
+    <span class="tp">String</span> sql = <span class="st">"SELECT * FROM products WHERE id = ?"</span>;
+    <span class="kw">try</span> (<span class="tp">Connection</span> conn = <span class="tp">DBConnection</span>.<span class="fn">getConnection</span>();
+         <span class="tp">PreparedStatement</span> ps = conn.<span class="fn">prepareStatement</span>(sql)) {
+        <span class="cm">// ... 20 lines of database code mixed with HTTP logic</span>
+    }
+}</pre>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">With DAO (clean - servlet delegates to DAO)</span>
+                    </div>
+<pre><span class="cm">// GOOD: Servlet calls the DAO, no SQL in sight</span>
+<span class="kw">private final</span> <span class="tp">ProductDAO</span> productDAO = <span class="kw">new</span> <span class="tp">ProductDAO</span>();
+
+<span class="kw">protected</span> <span class="tp">void</span> <span class="fn">doGet</span>(<span class="tp">HttpServletRequest</span> req, <span class="tp">HttpServletResponse</span> resp) {
+    <span class="tp">int</span> id = <span class="tp">Integer</span>.<span class="fn">parseInt</span>(req.<span class="fn">getParameter</span>(<span class="st">"id"</span>));
+    <span class="tp">Product</span> product = productDAO.<span class="fn">findById</span>(id);  <span class="cm">// One clean line!</span>
+
+    <span class="kw">if</span> (product == <span class="kw">null</span>) {
+        <span class="tp">JsonUtil</span>.<span class="fn">sendError</span>(resp, <span class="nm">404</span>, <span class="st">"Product not found"</span>);
+    } <span class="kw">else</span> {
+        <span class="tp">JsonUtil</span>.<span class="fn">sendJsonResponse</span>(resp, <span class="nm">200</span>, product);
+    }
+}</pre>
+                </div>
+
+                <p>Each DAO in our project manages one database table:</p>
+
+                <table class="concept-table">
+                    <thead>
+                        <tr>
+                            <th>DAO Class</th>
+                            <th>Table</th>
+                            <th>Key Methods</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="inline-code">UserDAO</span></td>
+                            <td>users</td>
+                            <td>findByEmail(), findById(), create(), update()</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">ProductDAO</span></td>
+                            <td>products</td>
+                            <td>findById(), findAll(), create(), update(), findFeatured()</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">CategoryDAO</span></td>
+                            <td>categories</td>
+                            <td>findAll(), findBySlug(), create()</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">CartDAO</span></td>
+                            <td>cart_items</td>
+                            <td>addToCart(), getCartItems(), getCartCount()</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">OrderDAO</span></td>
+                            <td>orders + order_items</td>
+                            <td>createOrder(), findByUser(), updateStatus()</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">ReviewDAO</span></td>
+                            <td>reviews</td>
+                            <td>findByProduct(), create(), approve()</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        DAOs isolate all SQL code. Servlets call DAO methods like
+                        <span class="inline-code">productDAO.findById(id)</span> without knowing or caring
+                        about the SQL behind them. If you switch from MySQL to PostgreSQL, only the DAOs change.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 6.3 Singleton Pattern -->
+            <div class="subsection" id="singleton-pattern">
+                <h3>Singleton-like Pattern</h3>
+                <p>
+                    Our <span class="inline-code">DBConnection</span> class uses a singleton-like pattern.
+                    The private constructor prevents anyone from creating instances with
+                    <span class="inline-code">new DBConnection()</span>, and all methods are
+                    <span class="inline-code">static</span>. There is only one "version" of this class
+                    shared by the entire application.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">DBConnection.java - Singleton-like utility class</span>
+                    </div>
+<pre><span class="kw">public class</span> <span class="tp">DBConnection</span> {
+
+    <span class="cm">// Static constants - shared by everyone</span>
+    <span class="kw">private static final</span> <span class="tp">String</span> URL = <span class="st">"jdbc:mysql://localhost:3306/shopzone_db"</span>;
+
+    <span class="cm">// Private constructor - can NOT do: new DBConnection()</span>
+    <span class="kw">private</span> <span class="fn">DBConnection</span>() { }
+
+    <span class="cm">// Static method - call as: DBConnection.getConnection()</span>
+    <span class="kw">public static</span> <span class="tp">Connection</span> <span class="fn">getConnection</span>() <span class="kw">throws</span> <span class="tp">SQLException</span> {
+        <span class="kw">return</span> <span class="tp">DriverManager</span>.<span class="fn">getConnection</span>(URL, USER, PASSWORD);
+    }
+}</pre>
+                </div>
+
+                <p>
+                    <span class="inline-code">PasswordUtil</span> and <span class="inline-code">JsonUtil</span>
+                    follow the same pattern: private constructor, all static methods. They are utility classes
+                    that do not need instances.
+                </p>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Utility classes with private constructors and static methods are a clean way to
+                        organize shared functionality. You call them as
+                        <span class="inline-code">ClassName.methodName()</span> without creating objects.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 6.4 Front Controller -->
+            <div class="subsection" id="front-controller">
+                <h3>Front Controller Pattern</h3>
+                <p>
+                    In the Front Controller pattern, a single entry point handles all requests. In our project,
+                    each servlet acts as a mini front controller for its domain &mdash;
+                    <span class="inline-code">ProductServlet</span> handles all product-related requests
+                    and routes to the appropriate action based on the HTTP method and path.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">How a servlet routes different actions</span>
+                    </div>
+<pre><span class="an">@WebServlet</span>(urlPatterns = {<span class="st">"/api/products"</span>, <span class="st">"/api/products/*"</span>})
+<span class="kw">public class</span> <span class="tp">ProductServlet</span> <span class="kw">extends</span> <span class="tp">HttpServlet</span> {
+
+    <span class="an">@Override</span>
+    <span class="kw">protected</span> <span class="tp">void</span> <span class="fn">doGet</span>(...) {
+        <span class="tp">String</span> pathInfo = request.<span class="fn">getPathInfo</span>();
+        <span class="kw">if</span> (pathInfo == <span class="kw">null</span>) {
+            <span class="cm">// GET /api/products -> List all products</span>
+            <span class="fn">listProducts</span>(request, response);
+        } <span class="kw">else</span> {
+            <span class="cm">// GET /api/products/samsung-galaxy -> Get one product</span>
+            <span class="fn">getProduct</span>(pathInfo, response);
+        }
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">protected</span> <span class="tp">void</span> <span class="fn">doPost</span>(...) {
+        <span class="cm">// POST /api/products -> Create a product (admin only)</span>
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">protected</span> <span class="tp">void</span> <span class="fn">doPut</span>(...) {
+        <span class="cm">// PUT /api/products/5 -> Update product with ID 5</span>
+    }
+}</pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Each servlet acts as a controller for its domain. The HTTP method (GET, POST, PUT,
+                        DELETE) determines the action, and the URL path identifies the resource. This is the
+                        foundation of REST API design.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 7: PROJECT ARCHITECTURE
+             ============================================================ -->
+        <section class="section" id="section-7">
+            <h2 class="section-heading">
+                <span class="section-num">7</span> Project Architecture
+            </h2>
+            <hr class="section-divider">
+
+            <!-- 7.1 Request Flow -->
+            <div class="subsection" id="request-flow">
+                <h3>How a Request Flows Through ShopZone</h3>
+                <p>
+                    When a user clicks "View Product" on the ShopZone website, here is the complete
+                    journey of that request through every layer of the application:
+                </p>
+
+                <div class="diagram">
+                    <div class="diagram-title">Complete Request Flow</div>
+                    <div class="flow-row">
+                        <div class="flow-box purple">Browser<br><small>fetch('/api/products/samsung')</small></div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box slate">HTTP<br><small>GET request</small></div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box orange">Tomcat<br><small>Receives request</small></div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-box red">CorsFilter<br><small>Adds headers</small></div>
+                    </div>
+                    <div style="text-align:center; padding:10px 0;">
+                        <span class="flow-arrow" style="font-size:2rem;">&darr;</span>
+                    </div>
+                    <div class="flow-row">
+                        <div class="flow-box purple">Browser renders<br><small>Product detail page</small></div>
+                        <span class="flow-arrow">&larr;</span>
+                        <div class="flow-box slate">JSON Response<br><small>{name, price, ...}</small></div>
+                        <span class="flow-arrow">&larr;</span>
+                        <div class="flow-box">ProductServlet<br><small>doGet() processes</small></div>
+                        <span class="flow-arrow">&larr;</span>
+                        <div class="flow-box green">ProductDAO<br><small>SQL query + ResultSet</small></div>
+                    </div>
+                    <div style="text-align:center; padding:10px 0;">
+                        <span style="color:#64748B; font-size:0.85rem;">ProductDAO connects to</span>
+                        <span class="flow-arrow" style="font-size:2rem;"> &darr;</span>
+                    </div>
+                    <div class="flow-row" style="justify-content:center;">
+                        <div class="flow-box" style="background: linear-gradient(135deg, #6366F1, #4F46E5);">MySQL Database<br><small>products table</small></div>
+                    </div>
+                </div>
+
+                <ol>
+                    <li><strong>Browser</strong> makes a fetch() call to <span class="inline-code">/api/products/samsung-galaxy</span></li>
+                    <li><strong>HTTP</strong> carries the GET request over the network to Tomcat</li>
+                    <li><strong>Tomcat</strong> receives it and checks URL pattern mappings</li>
+                    <li><strong>CorsFilter</strong> intercepts (matches <span class="inline-code">/*</span>), adds CORS headers, calls <span class="inline-code">chain.doFilter()</span></li>
+                    <li><strong>ProductServlet</strong> receives the request, reads the path info to get "samsung-galaxy"</li>
+                    <li><strong>ProductDAO.findBySlug("samsung-galaxy")</strong> runs the SQL query with PreparedStatement</li>
+                    <li><strong>MySQL</strong> executes the query and returns the result</li>
+                    <li><strong>ProductDAO</strong> maps the ResultSet to a Product object and returns it</li>
+                    <li><strong>ProductServlet</strong> converts the Product to JSON and writes it to the response</li>
+                    <li><strong>Browser</strong> receives the JSON and renders the product detail page</li>
+                </ol>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Every request flows through: Browser &rarr; HTTP &rarr; Tomcat &rarr; Filters &rarr;
+                        Servlet &rarr; DAO &rarr; Database, and then the response travels back. Understanding
+                        this flow is essential for debugging issues at any layer.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 7.2 File Structure -->
+            <div class="subsection" id="file-structure">
+                <h3>File Structure</h3>
+                <p>
+                    Our project follows the standard Maven directory layout. Every folder has a specific purpose:
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Text</span>
+                        <span class="code-file">ShopZone Project Structure</span>
+                    </div>
+<pre>shopzone/
+<span class="cm">&boxvr;&boxh;&boxh;</span> pom.xml                        <span class="cm"># Maven config (dependencies, build)</span>
+<span class="cm">&boxvr;&boxh;&boxh;</span> database/
+<span class="cm">&boxv;   &boxur;&boxh;&boxh;</span> schema.sql                 <span class="cm"># DB tables + seed data</span>
+<span class="cm">&boxur;&boxh;&boxh;</span> src/
+    <span class="cm">&boxvr;&boxh;&boxh;</span> main/
+    <span class="cm">&boxv;   &boxvr;&boxh;&boxh;</span> java/com/ecommerce/
+    <span class="cm">&boxv;   &boxv;   &boxvr;&boxh;&boxh;</span> model/             <span class="cm"># POJOs (Product, User, Order...)</span>
+    <span class="cm">&boxv;   &boxv;   &boxvr;&boxh;&boxh;</span> dao/               <span class="cm"># Database access (ProductDAO...)</span>
+    <span class="cm">&boxv;   &boxv;   &boxvr;&boxh;&boxh;</span> servlet/           <span class="cm"># HTTP handlers (controllers)</span>
+    <span class="cm">&boxv;   &boxv;   &boxv;   &boxvr;&boxh;&boxh;</span> auth/          <span class="cm"># Login, Register, Logout</span>
+    <span class="cm">&boxv;   &boxv;   &boxv;   &boxvr;&boxh;&boxh;</span> shop/          <span class="cm"># Products, Categories</span>
+    <span class="cm">&boxv;   &boxv;   &boxv;   &boxvr;&boxh;&boxh;</span> cart/          <span class="cm"># Cart operations</span>
+    <span class="cm">&boxv;   &boxv;   &boxv;   &boxvr;&boxh;&boxh;</span> order/         <span class="cm"># Order management</span>
+    <span class="cm">&boxv;   &boxv;   &boxv;   &boxvr;&boxh;&boxh;</span> admin/         <span class="cm"># Admin endpoints</span>
+    <span class="cm">&boxv;   &boxv;   &boxv;   &boxur;&boxh;&boxh;</span> superadmin/    <span class="cm"># Super admin endpoints</span>
+    <span class="cm">&boxv;   &boxv;   &boxvr;&boxh;&boxh;</span> filter/            <span class="cm"># Auth, Admin, CORS filters</span>
+    <span class="cm">&boxv;   &boxv;   &boxur;&boxh;&boxh;</span> util/              <span class="cm"># Helpers (Password, JSON, Slug)</span>
+    <span class="cm">&boxv;   &boxur;&boxh;&boxh;</span> webapp/
+    <span class="cm">&boxv;       &boxvr;&boxh;&boxh;</span> index.html         <span class="cm"># Homepage</span>
+    <span class="cm">&boxv;       &boxvr;&boxh;&boxh;</span> css/               <span class="cm"># Stylesheets</span>
+    <span class="cm">&boxv;       &boxvr;&boxh;&boxh;</span> js/                <span class="cm"># JavaScript files</span>
+    <span class="cm">&boxv;       &boxvr;&boxh;&boxh;</span> pages/             <span class="cm"># HTML pages by feature</span>
+    <span class="cm">&boxv;       &boxur;&boxh;&boxh;</span> WEB-INF/
+    <span class="cm">&boxv;           &boxur;&boxh;&boxh;</span> web.xml        <span class="cm"># Deployment descriptor</span>
+    <span class="cm">&boxur;&boxh;&boxh;</span> target/                        <span class="cm"># Build output (Maven generates this)</span>
+        <span class="cm">&boxur;&boxh;&boxh;</span> shopzone.war               <span class="cm"># Deployable WAR file</span></pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        The folder structure mirrors the architecture: models, DAOs, servlets, filters, and
+                        utils each get their own package. Frontend files live under
+                        <span class="inline-code">webapp/</span>. Maven expects this exact layout.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 7.3 Maven -->
+            <div class="subsection" id="maven-build">
+                <h3>How Maven Works</h3>
+                <p>
+                    <strong>Maven</strong> is a build tool that manages dependencies (libraries) and builds
+                    your project. Everything is configured in <span class="inline-code">pom.xml</span>
+                    (Project Object Model).
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">XML</span>
+                        <span class="code-file">pom.xml - our project's Maven configuration</span>
+                    </div>
+<pre><span class="kw">&lt;project&gt;</span>
+    <span class="kw">&lt;groupId&gt;</span>com.ecommerce<span class="kw">&lt;/groupId&gt;</span>
+    <span class="kw">&lt;artifactId&gt;</span>shopzone<span class="kw">&lt;/artifactId&gt;</span>
+    <span class="kw">&lt;version&gt;</span>1.0<span class="kw">&lt;/version&gt;</span>
+    <span class="kw">&lt;packaging&gt;</span>war<span class="kw">&lt;/packaging&gt;</span>            <span class="cm">&lt;!-- Build a WAR file --&gt;</span>
+
+    <span class="kw">&lt;dependencies&gt;</span>
+        <span class="cm">&lt;!-- Servlet API (provided by Tomcat, not bundled) --&gt;</span>
+        <span class="kw">&lt;dependency&gt;</span>
+            <span class="kw">&lt;groupId&gt;</span>javax.servlet<span class="kw">&lt;/groupId&gt;</span>
+            <span class="kw">&lt;artifactId&gt;</span>javax.servlet-api<span class="kw">&lt;/artifactId&gt;</span>
+            <span class="kw">&lt;version&gt;</span>4.0.1<span class="kw">&lt;/version&gt;</span>
+            <span class="kw">&lt;scope&gt;</span>provided<span class="kw">&lt;/scope&gt;</span>        <span class="cm">&lt;!-- Tomcat has this already --&gt;</span>
+        <span class="kw">&lt;/dependency&gt;</span>
+
+        <span class="cm">&lt;!-- MySQL driver --&gt;</span>
+        <span class="kw">&lt;dependency&gt;</span>
+            <span class="kw">&lt;groupId&gt;</span>mysql<span class="kw">&lt;/groupId&gt;</span>
+            <span class="kw">&lt;artifactId&gt;</span>mysql-connector-java<span class="kw">&lt;/artifactId&gt;</span>
+            <span class="kw">&lt;version&gt;</span>8.0.33<span class="kw">&lt;/version&gt;</span>
+        <span class="kw">&lt;/dependency&gt;</span>
+
+        <span class="cm">&lt;!-- Gson (JSON) --&gt;</span>
+        <span class="kw">&lt;dependency&gt;</span>
+            <span class="kw">&lt;groupId&gt;</span>com.google.code.gson<span class="kw">&lt;/groupId&gt;</span>
+            <span class="kw">&lt;artifactId&gt;</span>gson<span class="kw">&lt;/artifactId&gt;</span>
+            <span class="kw">&lt;version&gt;</span>2.10.1<span class="kw">&lt;/version&gt;</span>
+        <span class="kw">&lt;/dependency&gt;</span>
+
+        <span class="cm">&lt;!-- BCrypt for password hashing --&gt;</span>
+        <span class="kw">&lt;dependency&gt;</span>
+            <span class="kw">&lt;groupId&gt;</span>org.mindrot<span class="kw">&lt;/groupId&gt;</span>
+            <span class="kw">&lt;artifactId&gt;</span>jbcrypt<span class="kw">&lt;/artifactId&gt;</span>
+            <span class="kw">&lt;version&gt;</span>0.4<span class="kw">&lt;/version&gt;</span>
+        <span class="kw">&lt;/dependency&gt;</span>
+    <span class="kw">&lt;/dependencies&gt;</span>
+<span class="kw">&lt;/project&gt;</span></pre>
+                </div>
+
+                <h4>Maven Build Lifecycle</h4>
+                <p>When you run <span class="inline-code">mvn clean package</span>:</p>
+                <ol>
+                    <li><strong>clean</strong> &mdash; Deletes the <span class="inline-code">target/</span> directory (old build output)</li>
+                    <li><strong>validate</strong> &mdash; Checks the POM is valid</li>
+                    <li><strong>compile</strong> &mdash; Compiles <span class="inline-code">.java</span> files to <span class="inline-code">.class</span> files</li>
+                    <li><strong>test</strong> &mdash; Runs unit tests (if any)</li>
+                    <li><strong>package</strong> &mdash; Bundles everything into <span class="inline-code">shopzone.war</span></li>
+                </ol>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Maven handles dependencies (you declare them in pom.xml and Maven downloads them),
+                        compilation, and packaging. <span class="inline-code">mvn clean package</span> is
+                        the one command you need to build the entire project.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 7.4 WAR File -->
+            <div class="subsection" id="war-file">
+                <h3>WAR File &amp; Deployment</h3>
+                <p>
+                    A <strong>WAR</strong> (Web Application Archive) file is a ZIP file with a specific structure
+                    that Tomcat knows how to deploy. It contains your compiled classes, dependencies, HTML,
+                    CSS, JS, and configuration files.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Text</span>
+                        <span class="code-file">Inside shopzone.war</span>
+                    </div>
+<pre>shopzone.war
+<span class="cm">&boxvr;&boxh;&boxh;</span> index.html                 <span class="cm"># Static files from webapp/</span>
+<span class="cm">&boxvr;&boxh;&boxh;</span> css/
+<span class="cm">&boxvr;&boxh;&boxh;</span> js/
+<span class="cm">&boxvr;&boxh;&boxh;</span> pages/
+<span class="cm">&boxur;&boxh;&boxh;</span> WEB-INF/
+    <span class="cm">&boxvr;&boxh;&boxh;</span> web.xml                <span class="cm"># Deployment descriptor</span>
+    <span class="cm">&boxvr;&boxh;&boxh;</span> classes/               <span class="cm"># Compiled .class files</span>
+    <span class="cm">&boxv;   &boxur;&boxh;&boxh;</span> com/ecommerce/
+    <span class="cm">&boxv;       &boxvr;&boxh;&boxh;</span> model/
+    <span class="cm">&boxv;       &boxvr;&boxh;&boxh;</span> dao/
+    <span class="cm">&boxv;       &boxvr;&boxh;&boxh;</span> servlet/
+    <span class="cm">&boxv;       &boxvr;&boxh;&boxh;</span> filter/
+    <span class="cm">&boxv;       &boxur;&boxh;&boxh;</span> util/
+    <span class="cm">&boxur;&boxh;&boxh;</span> lib/                   <span class="cm"># Dependency JARs</span>
+        <span class="cm">&boxvr;&boxh;&boxh;</span> mysql-connector-java-8.0.33.jar
+        <span class="cm">&boxvr;&boxh;&boxh;</span> gson-2.10.1.jar
+        <span class="cm">&boxur;&boxh;&boxh;</span> jbcrypt-0.4.jar</pre>
+                </div>
+
+                <p>
+                    To deploy, you simply copy the WAR file to Tomcat's
+                    <span class="inline-code">webapps/</span> folder. Tomcat automatically extracts it
+                    and starts serving the application.
+                </p>
+
+                <p>
+                    The <span class="inline-code">web.xml</span> (deployment descriptor) is an optional XML file
+                    that configures the web application. With annotations like
+                    <span class="inline-code">@WebServlet</span> and <span class="inline-code">@WebFilter</span>,
+                    most configuration is done in the Java code itself.
+                    <span class="inline-code">web.xml</span> is still useful for session timeout, welcome files,
+                    and error pages.
+                </p>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        The WAR file is the deployable artifact. Maven builds it, and you drop it into
+                        Tomcat. The context path (URL prefix) is the WAR filename &mdash;
+                        <span class="inline-code">shopzone.war</span> becomes
+                        <span class="inline-code">http://localhost:8080/shopzone/</span>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 8: SECURITY CONCEPTS
+             ============================================================ -->
+        <section class="section" id="section-8">
+            <h2 class="section-heading">
+                <span class="section-num">8</span> Security Concepts
+            </h2>
+            <hr class="section-divider">
+
+            <!-- 8.1 Password Hashing -->
+            <div class="subsection" id="password-hashing">
+                <h3>Password Hashing with BCrypt</h3>
+                <p>
+                    <strong>Never store passwords as plain text.</strong> If your database is breached,
+                    attackers get every user's password. Instead, we store a <strong>hash</strong> &mdash;
+                    a one-way mathematical transformation. You can verify a password against its hash,
+                    but you can not reverse a hash back to the original password.
+                </p>
+
+                <div class="analogy">
+                    <div class="analogy-title">Think of it like...</div>
+                    <p>
+                        Hashing is like putting a document through a shredder with a unique pattern.
+                        You can shred another copy of the same document and compare the shredded output
+                        to verify it matches, but you can not reassemble the original from the shreds.
+                    </p>
+                </div>
+
+                <p>
+                    BCrypt is a password hashing algorithm that includes a <strong>salt</strong> (random data
+                    added to each password) so that even identical passwords produce different hashes.
+                    It also has a <strong>cost factor</strong> that controls how slow the hashing is &mdash;
+                    slow is good for security because it makes brute-force attacks impractical.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">com/ecommerce/util/PasswordUtil.java</span>
+                    </div>
+<pre><span class="kw">public final class</span> <span class="tp">PasswordUtil</span> {
+
+    <span class="kw">private static final</span> <span class="tp">int</span> BCRYPT_LOG_ROUNDS = <span class="nm">10</span>;  <span class="cm">// Cost factor (2^10 iterations)</span>
+
+    <span class="kw">private</span> <span class="fn">PasswordUtil</span>() { }  <span class="cm">// Prevent instantiation</span>
+
+    <span class="cm">// Hash a password for storage</span>
+    <span class="kw">public static</span> <span class="tp">String</span> <span class="fn">hashPassword</span>(<span class="tp">String</span> plaintext) {
+        <span class="tp">String</span> salt = <span class="tp">BCrypt</span>.<span class="fn">gensalt</span>(BCRYPT_LOG_ROUNDS);  <span class="cm">// Random salt</span>
+        <span class="kw">return</span> <span class="tp">BCrypt</span>.<span class="fn">hashpw</span>(plaintext, salt);            <span class="cm">// Hash = salt + password</span>
+    }
+
+    <span class="cm">// Verify a password against its hash (login)</span>
+    <span class="kw">public static</span> <span class="tp">boolean</span> <span class="fn">checkPassword</span>(<span class="tp">String</span> plaintext, <span class="tp">String</span> hashed) {
+        <span class="kw">return</span> <span class="tp">BCrypt</span>.<span class="fn">checkpw</span>(plaintext, hashed);  <span class="cm">// true if match</span>
+    }
+}
+
+<span class="cm">// Usage in LoginServlet:</span>
+<span class="kw">if</span> (!<span class="tp">PasswordUtil</span>.<span class="fn">checkPassword</span>(password, user.<span class="fn">getPasswordHash</span>())) {
+    <span class="cm">// Wrong password!</span>
+}</pre>
+                </div>
+
+                <p>What a BCrypt hash looks like in the database:</p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Text</span>
+                        <span class="code-file">BCrypt hash anatomy</span>
+                    </div>
+<pre>$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy
+ ^  ^  ^                                                      ^
+ |  |  |                                                      |
+ |  |  Salt (22 chars)                                        Hash (31 chars)
+ |  Cost factor (10 = 2^10 = 1024 iterations)
+ Algorithm version (2a = BCrypt)</pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        BCrypt hashes passwords with a random salt and configurable cost. Our
+                        <span class="inline-code">PasswordUtil</span> wraps BCrypt into two simple methods:
+                        <span class="inline-code">hashPassword()</span> for registration and
+                        <span class="inline-code">checkPassword()</span> for login. The hash stored in our
+                        database can never be reversed to the original password.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 8.2 SQL Injection -->
+            <div class="subsection" id="sql-injection">
+                <h3>SQL Injection Prevention</h3>
+                <p>
+                    We covered PreparedStatement in Section 5, but it bears repeating because SQL injection
+                    is the #1 web application vulnerability. Here is a concrete attack scenario:
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Text</span>
+                        <span class="code-file">SQL Injection Attack Example</span>
+                    </div>
+<pre><span class="cm">Attacker enters this as their email on the login form:</span>
+<span class="vr">' OR '1'='1' --</span>
+
+<span class="cm">With string concatenation, the SQL becomes:</span>
+<span class="st">SELECT * FROM users WHERE email = '' OR '1'='1' --' AND password_hash = '...'</span>
+
+<span class="cm">Breaking it down:</span>
+<span class="cm">  '' OR '1'='1'  &rarr;  Always true! Returns all rows.</span>
+<span class="cm">  --             &rarr;  SQL comment, ignores everything after it.</span>
+<span class="cm">  Result: Attacker logs in as the first user (often the admin)!</span>
+
+<span class="cm">With PreparedStatement:</span>
+<span class="st">SELECT * FROM users WHERE email = ?</span>
+<span class="cm">  The ? value is: "' OR '1'='1' --"</span>
+<span class="cm">  Treated as a literal string. No user with that email. Attack fails.</span></pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        PreparedStatement is your shield against SQL injection. Every query in ShopZone
+                        uses parameterized queries with <span class="inline-code">?</span> placeholders.
+                        Never, ever concatenate user input into SQL strings.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 8.3 XSS -->
+            <div class="subsection" id="xss">
+                <h3>Cross-Site Scripting (XSS)</h3>
+                <p>
+                    <strong>XSS</strong> occurs when an attacker injects malicious JavaScript into your website.
+                    For example, if a product review contains
+                    <span class="inline-code">&lt;script&gt;alert('hacked')&lt;/script&gt;</span>
+                    and you render it without escaping, the script runs in every user's browser.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">JavaScript</span>
+                        <span class="code-file">XSS Prevention in frontend</span>
+                    </div>
+<pre><span class="cm">// BAD: Directly inserting user content as HTML</span>
+element.innerHTML = review.comment;  <span class="cm">// If comment contains &lt;script&gt;...&lt;/script&gt;, it runs!</span>
+
+<span class="cm">// GOOD: Use textContent (treats everything as plain text)</span>
+element.textContent = review.comment;  <span class="cm">// Script tags are displayed, not executed</span>
+
+<span class="cm">// GOOD: Escape HTML entities before inserting</span>
+<span class="kw">function</span> <span class="fn">escapeHtml</span>(text) {
+    <span class="kw">const</span> div = document.<span class="fn">createElement</span>(<span class="st">'div'</span>);
+    div.textContent = text;
+    <span class="kw">return</span> div.innerHTML;  <span class="cm">// &lt; becomes &amp;lt; , > becomes &amp;gt;</span>
+}</pre>
+                </div>
+
+                <p>
+                    On the backend, our <span class="inline-code">JsonUtil.escapeJsonString()</span> method
+                    escapes special characters when building JSON responses, which helps prevent XSS in
+                    JSON contexts.
+                </p>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Always sanitize or escape user-generated content before displaying it. Use
+                        <span class="inline-code">textContent</span> instead of
+                        <span class="inline-code">innerHTML</span> when displaying user text.
+                        Never trust data that comes from users.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 8.4 CSRF -->
+            <div class="subsection" id="csrf">
+                <h3>Cross-Site Request Forgery (CSRF)</h3>
+                <p>
+                    <strong>CSRF</strong> tricks a logged-in user's browser into making requests they did not
+                    intend. For example, a malicious website could contain a hidden form that submits a
+                    "transfer money" request to your bank's website, using your existing login session.
+                </p>
+
+                <p>Common defenses:</p>
+                <ul>
+                    <li><strong>CSRF tokens:</strong> Include a random token in forms that the server validates. An attacker's page cannot access this token.</li>
+                    <li><strong>SameSite cookies:</strong> Tell the browser not to send session cookies with cross-site requests.</li>
+                    <li><strong>Check Origin/Referer headers:</strong> Verify requests come from your own domain.</li>
+                </ul>
+
+                <p>
+                    Our project partially mitigates CSRF by using JSON API calls with fetch() instead of
+                    form submissions, which makes CSRF harder (but not impossible). For production
+                    applications, adding explicit CSRF tokens is recommended.
+                </p>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        CSRF exploits the browser's automatic cookie-sending behavior. Using JSON APIs
+                        (instead of HTML forms) and SameSite cookie attributes are good first defenses.
+                        For sensitive operations, always use CSRF tokens.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 8.5 Session Security -->
+            <div class="subsection" id="session-security">
+                <h3>Session Security</h3>
+                <p>Key practices for secure session management:</p>
+
+                <ul>
+                    <li><strong>HttpOnly cookies:</strong> Set the session cookie as HttpOnly so JavaScript cannot access it (prevents XSS from stealing sessions). Tomcat does this by default for JSESSIONID.</li>
+                    <li><strong>Session fixation prevention:</strong> Create a new session after login (<span class="inline-code">request.getSession(true)</span>) to prevent an attacker from pre-setting a session ID.</li>
+                    <li><strong>Session timeout:</strong> Sessions should expire after a period of inactivity (default: 30 minutes in Tomcat). This limits the window if a session cookie is stolen.</li>
+                    <li><strong>Secure flag:</strong> In production with HTTPS, mark cookies as Secure so they are only sent over encrypted connections.</li>
+                    <li><strong>Invalidate on logout:</strong> Call <span class="inline-code">session.invalidate()</span> to destroy the session completely when the user logs out.</li>
+                </ul>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Session security is multi-layered: HttpOnly cookies prevent JavaScript theft,
+                        timeouts limit exposure, and proper invalidation on logout ensures clean cleanup.
+                        Our project creates fresh sessions on login and invalidates them on logout.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 9: FRONTEND-BACKEND COMMUNICATION
+             ============================================================ -->
+        <section class="section" id="section-9">
+            <h2 class="section-heading">
+                <span class="section-num">9</span> Frontend-Backend Communication
+            </h2>
+            <hr class="section-divider">
+
+            <!-- 9.1 REST API -->
+            <div class="subsection" id="rest-api">
+                <h3>REST API</h3>
+                <p>
+                    <strong>REST</strong> (Representational State Transfer) is a design philosophy for web APIs.
+                    It maps <strong>HTTP methods</strong> to <strong>CRUD operations</strong> (Create, Read,
+                    Update, Delete) on <strong>resources</strong> (products, users, orders).
+                </p>
+
+                <table class="concept-table">
+                    <thead>
+                        <tr>
+                            <th>HTTP Method</th>
+                            <th>CRUD</th>
+                            <th>ShopZone Example</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>GET</td>
+                            <td>Read</td>
+                            <td><span class="inline-code">GET /api/products</span></td>
+                            <td>List all products</td>
+                        </tr>
+                        <tr>
+                            <td>GET</td>
+                            <td>Read</td>
+                            <td><span class="inline-code">GET /api/products/samsung-galaxy</span></td>
+                            <td>Get one product by slug</td>
+                        </tr>
+                        <tr>
+                            <td>POST</td>
+                            <td>Create</td>
+                            <td><span class="inline-code">POST /api/auth/login</span></td>
+                            <td>Login (create a session)</td>
+                        </tr>
+                        <tr>
+                            <td>POST</td>
+                            <td>Create</td>
+                            <td><span class="inline-code">POST /api/cart</span></td>
+                            <td>Add item to cart</td>
+                        </tr>
+                        <tr>
+                            <td>PUT</td>
+                            <td>Update</td>
+                            <td><span class="inline-code">PUT /api/admin/products/5</span></td>
+                            <td>Update product with ID 5</td>
+                        </tr>
+                        <tr>
+                            <td>DELETE</td>
+                            <td>Delete</td>
+                            <td><span class="inline-code">DELETE /api/cart/12</span></td>
+                            <td>Remove item 12 from cart</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        REST uses HTTP methods as verbs (GET=read, POST=create, PUT=update, DELETE=delete)
+                        and URLs as nouns (products, users, orders). This creates a predictable, intuitive
+                        API that any frontend can consume.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 9.2 JSON -->
+            <div class="subsection" id="json">
+                <h3>JSON (JavaScript Object Notation)</h3>
+                <p>
+                    JSON is the data format our frontend and backend use to communicate. It is lightweight,
+                    human-readable, and natively understood by JavaScript.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">JSON</span>
+                        <span class="code-file">Example: Login response from our API</span>
+                    </div>
+<pre>{
+    <span class="st">"success"</span>: <span class="kw">true</span>,
+    <span class="st">"message"</span>: <span class="st">"Login successful."</span>,
+    <span class="st">"user"</span>: {
+        <span class="st">"id"</span>: <span class="nm">2</span>,
+        <span class="st">"name"</span>: <span class="st">"Rajan Kushwaha"</span>,
+        <span class="st">"email"</span>: <span class="st">"rajan@example.com"</span>,
+        <span class="st">"role"</span>: <span class="st">"CUSTOMER"</span>,
+        <span class="st">"cartCount"</span>: <span class="nm">3</span>
+    }
+}</pre>
+                </div>
+
+                <p>
+                    Our project uses a custom <span class="inline-code">JsonUtil</span> class that hand-builds
+                    JSON strings from Java Maps and objects. The Gson library is also available as a
+                    dependency for more complex serialization.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">Building JSON response in LoginServlet.java</span>
+                    </div>
+<pre><span class="cm">// Build a Java Map, then convert to JSON</span>
+<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">Object</span>&gt; userResponse = <span class="kw">new</span> <span class="tp">HashMap</span>&lt;&gt;();
+userResponse.<span class="fn">put</span>(<span class="st">"id"</span>, user.<span class="fn">getId</span>());
+userResponse.<span class="fn">put</span>(<span class="st">"name"</span>, user.<span class="fn">getName</span>());
+userResponse.<span class="fn">put</span>(<span class="st">"email"</span>, user.<span class="fn">getEmail</span>());
+userResponse.<span class="fn">put</span>(<span class="st">"role"</span>, user.<span class="fn">getRole</span>());
+
+<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">Object</span>&gt; result = <span class="kw">new</span> <span class="tp">HashMap</span>&lt;&gt;();
+result.<span class="fn">put</span>(<span class="st">"success"</span>, <span class="kw">true</span>);
+result.<span class="fn">put</span>(<span class="st">"message"</span>, <span class="st">"Login successful."</span>);
+result.<span class="fn">put</span>(<span class="st">"user"</span>, userResponse);
+
+<span class="cm">// Send as JSON HTTP response</span>
+<span class="tp">JsonUtil</span>.<span class="fn">sendJsonResponse</span>(response, <span class="nm">200</span>, result);</pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        JSON is the bridge between Java (backend) and JavaScript (frontend). Our servlets
+                        build Java Maps/objects, convert them to JSON strings, and send them. The frontend
+                        JavaScript parses the JSON and renders the UI.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 9.3 Fetch API -->
+            <div class="subsection" id="fetch-api">
+                <h3>Fetch API</h3>
+                <p>
+                    The browser's <span class="inline-code">fetch()</span> function makes HTTP requests
+                    from JavaScript. It returns a Promise, so you use <span class="inline-code">async/await</span>
+                    or <span class="inline-code">.then()</span> to handle the response.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">JavaScript</span>
+                        <span class="code-file">Frontend: Login API call</span>
+                    </div>
+<pre><span class="cm">// POST request to login</span>
+<span class="kw">async function</span> <span class="fn">login</span>(email, password) {
+    <span class="kw">const</span> response = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="st">'/shopzone/api/auth/login'</span>, {
+        method: <span class="st">'POST'</span>,
+        headers: {
+            <span class="st">'Content-Type'</span>: <span class="st">'application/json'</span>
+        },
+        body: <span class="tp">JSON</span>.<span class="fn">stringify</span>({ email, password })
+    });
+
+    <span class="kw">const</span> data = <span class="kw">await</span> response.<span class="fn">json</span>();  <span class="cm">// Parse JSON response</span>
+
+    <span class="kw">if</span> (data.success) {
+        <span class="cm">// Redirect to homepage or dashboard</span>
+        window.location.href = <span class="st">'/shopzone/'</span>;
+    } <span class="kw">else</span> {
+        <span class="cm">// Show error message</span>
+        <span class="fn">showError</span>(data.message);
+    }
+}
+
+<span class="cm">// GET request to fetch products</span>
+<span class="kw">async function</span> <span class="fn">loadProducts</span>(page = <span class="nm">1</span>) {
+    <span class="kw">const</span> response = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="st">`/shopzone/api/products?page=</span>${page}<span class="st">`</span>);
+    <span class="kw">const</span> data = <span class="kw">await</span> response.<span class="fn">json</span>();
+    <span class="fn">renderProducts</span>(data.products);  <span class="cm">// Build HTML from data</span>
+}</pre>
+                </div>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        <span class="inline-code">fetch()</span> is how our JavaScript frontend talks to
+                        the Java backend. GET requests fetch data, POST requests send data (with
+                        <span class="inline-code">JSON.stringify()</span> in the body).
+                        The browser automatically includes the JSESSIONID cookie, so the server knows
+                        who is making the request.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 9.4 CORS -->
+            <div class="subsection" id="cors">
+                <h3>CORS (Cross-Origin Resource Sharing)</h3>
+                <p>
+                    Browsers enforce a <strong>same-origin policy</strong>: JavaScript on
+                    <span class="inline-code">site-a.com</span> cannot make requests to
+                    <span class="inline-code">site-b.com</span> unless site-b explicitly allows it.
+                    CORS headers tell the browser which origins (domains) are permitted.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">com/ecommerce/filter/CorsFilter.java</span>
+                    </div>
+<pre><span class="an">@WebFilter</span>(urlPatterns = {<span class="st">"/*"</span>})  <span class="cm">// Runs on every request</span>
+<span class="kw">public class</span> <span class="tp">CorsFilter</span> <span class="kw">implements</span> <span class="tp">Filter</span> {
+
+    <span class="an">@Override</span>
+    <span class="kw">public</span> <span class="tp">void</span> <span class="fn">doFilter</span>(<span class="tp">ServletRequest</span> servletRequest,
+                        <span class="tp">ServletResponse</span> servletResponse,
+                        <span class="tp">FilterChain</span> chain) <span class="kw">throws</span> <span class="tp">IOException</span>, <span class="tp">ServletException</span> {
+
+        <span class="tp">HttpServletResponse</span> response = (<span class="tp">HttpServletResponse</span>) servletResponse;
+
+        <span class="cm">// Allow requests from any origin</span>
+        response.<span class="fn">setHeader</span>(<span class="st">"Access-Control-Allow-Origin"</span>, <span class="st">"*"</span>);
+        <span class="cm">// Allow these HTTP methods</span>
+        response.<span class="fn">setHeader</span>(<span class="st">"Access-Control-Allow-Methods"</span>,
+            <span class="st">"GET, POST, PUT, DELETE, OPTIONS"</span>);
+        <span class="cm">// Allow these headers in the request</span>
+        response.<span class="fn">setHeader</span>(<span class="st">"Access-Control-Allow-Headers"</span>,
+            <span class="st">"Content-Type, Authorization"</span>);
+
+        <span class="cm">// Handle preflight OPTIONS request</span>
+        <span class="kw">if</span> (<span class="st">"OPTIONS"</span>.<span class="fn">equalsIgnoreCase</span>(request.<span class="fn">getMethod</span>())) {
+            response.<span class="fn">setStatus</span>(<span class="nm">200</span>);
+            <span class="kw">return</span>;  <span class="cm">// Don't forward preflight to the servlet</span>
+        }
+
+        chain.<span class="fn">doFilter</span>(servletRequest, servletResponse);
+    }
+}</pre>
+                </div>
+
+                <p>
+                    The <strong>preflight request</strong> (OPTIONS) is an automatic check the browser makes
+                    before sending certain requests (like POST with JSON). Our CorsFilter responds to it
+                    immediately with a 200, telling the browser "yes, this request is allowed."
+                </p>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        CORS is a browser security feature, not a server one. Our CorsFilter adds the
+                        necessary headers to every response so the browser allows our frontend to call
+                        our backend API. In production, replace <span class="inline-code">*</span> with
+                        your specific domain for better security.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 10: BUILD & DEPLOYMENT
+             ============================================================ -->
+        <section class="section" id="section-10">
+            <h2 class="section-heading">
+                <span class="section-num">10</span> Build &amp; Deployment
+            </h2>
+            <hr class="section-divider">
+
+            <!-- 10.1 Prerequisites -->
+            <div class="subsection" id="prerequisites">
+                <h3>Installing Prerequisites</h3>
+
+                <table class="concept-table">
+                    <thead>
+                        <tr>
+                            <th>Tool</th>
+                            <th>Version</th>
+                            <th>Purpose</th>
+                            <th>Download</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>JDK</strong></td>
+                            <td>11 or higher</td>
+                            <td>Java compiler and runtime</td>
+                            <td>adoptium.net or Oracle</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Maven</strong></td>
+                            <td>3.x</td>
+                            <td>Build tool and dependency manager</td>
+                            <td>maven.apache.org</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MySQL</strong></td>
+                            <td>8.0+</td>
+                            <td>Database server</td>
+                            <td>dev.mysql.com</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tomcat</strong></td>
+                            <td>9.x</td>
+                            <td>Servlet container (web server)</td>
+                            <td>tomcat.apache.org</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>Verify installations:</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Bash</span>
+                        <span class="code-file">Check installed versions</span>
+                    </div>
+<pre><span class="fn">java</span> -version        <span class="cm"># Should show 11 or higher</span>
+<span class="fn">mvn</span> -version         <span class="cm"># Should show Maven 3.x</span>
+<span class="fn">mysql</span> --version      <span class="cm"># Should show MySQL 8.x</span></pre>
+                </div>
+            </div>
+
+            <!-- 10.2 Step-by-step Setup -->
+            <div class="subsection" id="setup-guide">
+                <h3>Step-by-Step Setup Guide</h3>
+
+                <h4>Step 1: Import the Database Schema</h4>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Bash</span>
+                        <span class="code-file">Terminal</span>
+                    </div>
+<pre><span class="cm"># Log into MySQL and run the schema file</span>
+<span class="fn">mysql</span> -u root -p < database/schema.sql
+
+<span class="cm"># This creates the shopverse database, all tables, indexes,</span>
+<span class="cm"># and inserts seed data (admin user, sample products, categories)</span></pre>
+                </div>
+
+                <h4>Step 2: Configure Database Credentials</h4>
+                <p>
+                    Open <span class="inline-code">src/main/java/com/ecommerce/dao/DBConnection.java</span>
+                    and update the credentials to match your MySQL setup:
+                </p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Java</span>
+                        <span class="code-file">DBConnection.java - update these values</span>
+                    </div>
+<pre><span class="kw">private static final</span> <span class="tp">String</span> URL = <span class="st">"jdbc:mysql://localhost:3306/shopzone_db"</span>;
+<span class="kw">private static final</span> <span class="tp">String</span> USER = <span class="st">"root"</span>;         <span class="cm">// Your MySQL username</span>
+<span class="kw">private static final</span> <span class="tp">String</span> PASSWORD = <span class="st">"root"</span>;     <span class="cm">// Your MySQL password</span></pre>
+                </div>
+
+                <h4>Step 3: Build with Maven</h4>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Bash</span>
+                        <span class="code-file">Terminal</span>
+                    </div>
+<pre><span class="cm"># Navigate to the project root (where pom.xml is)</span>
+<span class="fn">cd</span> /path/to/shopzone
+
+<span class="cm"># Build the WAR file</span>
+<span class="fn">mvn</span> clean package
+
+<span class="cm"># On success, you'll see:</span>
+<span class="cm"># [INFO] BUILD SUCCESS</span>
+<span class="cm"># The WAR file is at: target/shopzone.war</span></pre>
+                </div>
+
+                <h4>Step 4: Deploy WAR to Tomcat</h4>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Bash</span>
+                        <span class="code-file">Terminal</span>
+                    </div>
+<pre><span class="cm"># Copy the WAR file to Tomcat's webapps directory</span>
+<span class="fn">cp</span> target/shopzone.war $CATALINA_HOME/webapps/
+
+<span class="cm"># Or if CATALINA_HOME is not set, find your Tomcat installation:</span>
+<span class="fn">cp</span> target/shopzone.war /opt/tomcat/webapps/        <span class="cm"># Linux</span>
+<span class="fn">cp</span> target/shopzone.war /usr/local/tomcat/webapps/  <span class="cm"># macOS (Homebrew)</span></pre>
+                </div>
+
+                <h4>Step 5: Start Tomcat and Access the Site</h4>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Bash</span>
+                        <span class="code-file">Terminal</span>
+                    </div>
+<pre><span class="cm"># Start Tomcat</span>
+$CATALINA_HOME/bin/<span class="fn">startup.sh</span>       <span class="cm"># Linux/macOS</span>
+%CATALINA_HOME%\bin\<span class="fn">startup.bat</span>     <span class="cm"># Windows</span>
+
+<span class="cm"># Access the site in your browser:</span>
+<span class="cm"># http://localhost:8080/shopzone</span>
+
+<span class="cm"># Default Super Admin login:</span>
+<span class="cm"># Email: admin@shopverse.com</span>
+<span class="cm"># Password: admin123</span></pre>
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-title">Quick Tip</div>
+                    <p>
+                        If Tomcat is already running, it will automatically detect the new WAR file and
+                        deploy it (hot deployment). No restart needed. Check
+                        <span class="inline-code">$CATALINA_HOME/logs/catalina.out</span> for deployment
+                        logs and errors.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 10.3 Common Errors -->
+            <div class="subsection" id="common-errors">
+                <h3>Common Errors and Solutions</h3>
+
+                <table class="concept-table">
+                    <thead>
+                        <tr>
+                            <th style="width:35%;">Error</th>
+                            <th style="width:30%;">Cause</th>
+                            <th style="width:35%;">Solution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="inline-code">com.mysql.cj.jdbc.Driver not found</span></td>
+                            <td>MySQL connector JAR missing from classpath</td>
+                            <td>Run <span class="inline-code">mvn clean package</span> to ensure dependencies are included in WEB-INF/lib</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">Access denied for user 'root'@'localhost'</span></td>
+                            <td>Wrong MySQL username/password</td>
+                            <td>Update credentials in DBConnection.java to match your MySQL setup</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">Unknown database 'shopzone_db'</span></td>
+                            <td>Database not created yet</td>
+                            <td>Run <span class="inline-code">mysql -u root -p &lt; database/schema.sql</span></td>
+                        </tr>
+                        <tr>
+                            <td>404 Not Found on <span class="inline-code">/shopzone</span></td>
+                            <td>WAR not deployed or Tomcat not running</td>
+                            <td>Check <span class="inline-code">webapps/</span> for the WAR file. Check Tomcat is running on port 8080</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">Port 8080 already in use</span></td>
+                            <td>Another process is using port 8080</td>
+                            <td>Kill the other process or change Tomcat's port in <span class="inline-code">conf/server.xml</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">java.lang.ClassNotFoundException: javax.servlet</span></td>
+                            <td>Servlet API not on classpath</td>
+                            <td>Ensure pom.xml has the servlet-api dependency with <span class="inline-code">provided</span> scope and you are running inside Tomcat</td>
+                        </tr>
+                        <tr>
+                            <td>CORS error in browser console</td>
+                            <td>CorsFilter not matching the request URL</td>
+                            <td>Verify CorsFilter has <span class="inline-code">/*</span> URL pattern and is properly compiled</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">mvn: command not found</span></td>
+                            <td>Maven not installed or not in PATH</td>
+                            <td>Install Maven and add its <span class="inline-code">bin/</span> directory to your system PATH</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="key-takeaway">
+                    <div class="kt-title">Key Takeaway</div>
+                    <p>
+                        Most setup issues come from three things: wrong database credentials, missing
+                        database, or classpath problems. Always check the Tomcat logs
+                        (<span class="inline-code">catalina.out</span>) for detailed error messages.
+                        They usually tell you exactly what went wrong.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </div><!-- end .content-body -->
+
+    <!-- FOOTER -->
+    <footer class="page-footer">
+        <p><strong>Built for learning</strong> &mdash; ShopZone E-Commerce Project</p>
+        <p style="margin-top:6px; font-size:0.78rem; color:#64748B;">
+            Covering Java Basics, Servlets, Filters, Sessions, JDBC, Design Patterns, Security, REST APIs, and Deployment
+        </p>
+    </footer>
+
+</main>
+
+</body>
+</html>

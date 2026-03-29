@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZone - Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+    <div id="header-container"></div>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="/shopzone/" class="admin-sidebar-logo">
+                    <div class="logo-icon">S</div>
+                    <div>
+                        <span>ShopZone</span>
+                        <small>Admin Panel</small>
+                    </div>
+                </a>
+                <button class="sidebar-close-btn" onclick="closeAdminSidebar()">&times;</button>
+            </div>
+            <nav class="admin-nav">
+                <div class="admin-nav-section">
+                    <div class="admin-nav-section-title">Main</div>
+                    <a href="/shopzone/pages/admin/dashboard.html" class="active"><span class="nav-icon">&#128202;</span> Dashboard</a>
+                    <a href="/shopzone/pages/admin/products.html"><span class="nav-icon">&#128230;</span> Products</a>
+                    <a href="/shopzone/pages/admin/categories.html"><span class="nav-icon">&#128193;</span> Categories</a>
+                    <a href="/shopzone/pages/admin/orders.html"><span class="nav-icon">&#128203;</span> Orders</a>
+                    <a href="/shopzone/pages/admin/reviews.html"><span class="nav-icon">&#11088;</span> Reviews</a>
+                </div>
+                <div class="admin-nav-section" id="superadmin-nav" style="display:none;">
+                    <div class="admin-nav-section-title">Super Admin</div>
+                    <a href="/shopzone/pages/superadmin/admins.html"><span class="nav-icon">&#128101;</span> Manage Admins</a>
+                    <a href="/shopzone/pages/superadmin/settings.html"><span class="nav-icon">&#9881;</span> Settings</a>
+                </div>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <a href="/shopzone/" style="display:flex; align-items:center; gap:8px; padding:8px 16px; color:var(--dark-400); font-size:13px;">&#8592; Back to Store</a>
+                <div class="admin-sidebar-user">
+                    <div class="user-avatar" id="admin-avatar">A</div>
+                    <div class="admin-sidebar-user-info">
+                        <div class="admin-sidebar-user-name" id="admin-name">Admin</div>
+                        <div class="admin-sidebar-user-role" id="admin-role">Admin</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="admin-sidebar-overlay" onclick="closeAdminSidebar()"></div>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-topbar">
+                <div class="admin-topbar-left">
+                    <button class="admin-mobile-toggle" onclick="toggleAdminSidebar()">&#9776;</button>
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="admin-topbar-right">
+                    <span class="text-sm text-muted" id="admin-date"></span>
+                </div>
+            </div>
+            <div class="admin-content" id="admin-dashboard-content">
+                <div class="loading-container"><div class="spinner"></div><p>Loading dashboard...</p></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/api.js" defer></script>
+    <script src="../../js/app.js" defer></script>
+    <script src="../../js/admin.js" defer></script>
+    <script defer>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Show date
+            const dateEl = document.getElementById('admin-date');
+            if (dateEl) dateEl.textContent = new Date().toLocaleDateString('en-IN', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+
+            // Show superadmin nav if applicable
+            setTimeout(() => {
+                const user = getCurrentUser();
+                if (user) {
+                    const nameEl = document.getElementById('admin-name');
+                    const roleEl = document.getElementById('admin-role');
+                    const avatarEl = document.getElementById('admin-avatar');
+                    if (nameEl) nameEl.textContent = user.name || 'Admin';
+                    if (roleEl) roleEl.textContent = user.role || 'Admin';
+                    if (avatarEl) avatarEl.textContent = (user.name || 'A').charAt(0).toUpperCase();
+                    if (user.role === 'SUPERADMIN') {
+                        const nav = document.getElementById('superadmin-nav');
+                        if (nav) nav.style.display = 'block';
+                    }
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

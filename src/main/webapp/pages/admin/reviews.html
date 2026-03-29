@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZone - Admin Reviews</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+    <div id="header-container"></div>
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="/shopzone/" class="admin-sidebar-logo"><div class="logo-icon">S</div><div><span>ShopZone</span><small>Admin Panel</small></div></a>
+                <button class="sidebar-close-btn" onclick="closeAdminSidebar()">&times;</button>
+            </div>
+            <nav class="admin-nav">
+                <div class="admin-nav-section">
+                    <div class="admin-nav-section-title">Main</div>
+                    <a href="/shopzone/pages/admin/dashboard.html"><span class="nav-icon">&#128202;</span> Dashboard</a>
+                    <a href="/shopzone/pages/admin/products.html"><span class="nav-icon">&#128230;</span> Products</a>
+                    <a href="/shopzone/pages/admin/categories.html"><span class="nav-icon">&#128193;</span> Categories</a>
+                    <a href="/shopzone/pages/admin/orders.html"><span class="nav-icon">&#128203;</span> Orders</a>
+                    <a href="/shopzone/pages/admin/reviews.html" class="active"><span class="nav-icon">&#11088;</span> Reviews</a>
+                </div>
+                <div class="admin-nav-section" id="superadmin-nav" style="display:none;">
+                    <div class="admin-nav-section-title">Super Admin</div>
+                    <a href="/shopzone/pages/superadmin/admins.html"><span class="nav-icon">&#128101;</span> Manage Admins</a>
+                    <a href="/shopzone/pages/superadmin/settings.html"><span class="nav-icon">&#9881;</span> Settings</a>
+                </div>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <a href="/shopzone/" style="display:flex; align-items:center; gap:8px; padding:8px 16px; color:var(--dark-400); font-size:13px;">&#8592; Back to Store</a>
+            </div>
+        </aside>
+
+        <div class="admin-sidebar-overlay" onclick="closeAdminSidebar()"></div>
+
+        <main class="admin-main">
+            <div class="admin-topbar">
+                <div class="admin-topbar-left">
+                    <button class="admin-mobile-toggle" onclick="toggleAdminSidebar()">&#9776;</button>
+                    <h1>Reviews</h1>
+                </div>
+            </div>
+            <div class="admin-content" id="admin-reviews-content">
+                <div class="loading-container"><div class="spinner"></div><p>Loading reviews...</p></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/api.js" defer></script>
+    <script src="../../js/app.js" defer></script>
+    <script src="../../js/admin.js" defer></script>
+</body>
+</html>

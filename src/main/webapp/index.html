@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ShopZone - Discover amazing products at unbeatable prices.">
+    <title>ShopZone - Discover Amazing Products</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div id="header-container"></div>
+    <main class="page-body">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-badge">New Season Arrivals</div>
+                    <h1>Discover Amazing Products</h1>
+                    <p>Explore our curated collection of premium products at unbeatable prices. From electronics to fashion, find everything you need.</p>
+                    <div class="hero-actions">
+                        <a href="/shopzone/pages/shop/products.html" class="btn btn-primary btn-lg">Shop Now</a>
+                        <a href="#featured-categories-section" class="btn btn-white btn-lg">Explore Categories</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat"><div class="hero-stat-value">10K+</div><div class="hero-stat-label">Products</div></div>
+                        <div class="hero-stat"><div class="hero-stat-value">50K+</div><div class="hero-stat-label">Happy Customers</div></div>
+                        <div class="hero-stat"><div class="hero-stat-value">99%</div><div class="hero-stat-label">Satisfaction</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="featured-categories-section">
+            <div class="container">
+                <div class="section-header"><h2>Shop by Category</h2><p>Browse our wide range of product categories</p></div>
+                <div class="category-grid" id="featured-categories"><div class="loading-container"><div class="spinner"></div></div></div>
+            </div>
+        </section>
+
+        <section class="section" style="background:var(--card-bg); border-top:1px solid var(--dark-200); border-bottom:1px solid var(--dark-200);">
+            <div class="container">
+                <div class="section-header-line">
+                    <div><h2>Trending Products</h2><p class="text-muted text-sm" style="margin:0;">Handpicked products just for you</p></div>
+                    <a href="/shopzone/pages/shop/products.html" class="btn btn-outline btn-sm">View All</a>
+                </div>
+                <div class="product-grid" id="featured-products"><div class="loading-container" style="grid-column:1/-1;"><div class="spinner"></div></div></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header"><h2>Why Choose ShopZone</h2><p>We provide the best shopping experience with unmatched benefits</p></div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+                        <h4>Free Shipping</h4><p>Free shipping on orders above &#8377;500. Fast and reliable delivery to your doorstep.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/><circle cx="12" cy="16" r="1"/></svg></div>
+                        <h4>Secure Payment</h4><p>Your transactions are 100% secure with our encrypted payment gateway.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+                        <h4>24/7 Support</h4><p>Our customer support team is available round the clock to assist you.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg></div>
+                        <h4>Easy Returns</h4><p>Not satisfied? Return within 7 days for a full refund. No questions asked.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="padding-bottom:0;">
+            <div class="container">
+                <div class="newsletter-section">
+                    <div class="newsletter-content">
+                        <h2>Stay Updated</h2>
+                        <p>Subscribe to our newsletter for the latest deals, new arrivals, and exclusive offers.</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Enter your email address">
+                            <button class="btn" onclick="showToast('Thank you for subscribing!', 'success')">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo"><div class="logo-icon">S</div><span>ShopZone</span></div>
+                    <p>Your one-stop destination for premium products at unbeatable prices. We deliver happiness right to your doorstep.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+                        <a href="#" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733-16z"/><path d="M4 20l6.768-6.768M20 4l-6.768 6.768"/></svg></a>
+                        <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/></svg></a>
+                        <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="/shopzone/">Home</a></li><li><a href="/shopzone/pages/shop/products.html">Shop</a></li><li><a href="/shopzone/pages/shop/products.html?sort=newest">New Arrivals</a></li><li><a href="/shopzone/pages/shop/products.html?sort=popular">Best Sellers</a></li></ul></div>
+                <div class="footer-col"><h4>Customer Service</h4><ul><li><a href="/shopzone/pages/user/orders.html">Track Order</a></li><li><a href="#">Return Policy</a></li><li><a href="#">Shipping Info</a></li><li><a href="#">FAQs</a></li></ul></div>
+                <div class="footer-col"><h4>Contact Info</h4><ul><li><a href="#">Mumbai, Maharashtra, India</a></li><li><a href="mailto:support@shopzone.com">support@shopzone.com</a></li><li><a href="tel:+911234567890">+91 12345 67890</a></li></ul></div>
+            </div>
+            <div class="footer-bottom"><span>&copy; 2026 ShopZone. All rights reserved.</span><div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scroll-top-btn" aria-label="Scroll to top">&#8593;</button>
+    <script src="js/api.js" defer></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>

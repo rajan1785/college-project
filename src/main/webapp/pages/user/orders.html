@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZone - My Orders</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+    <div id="header-container"></div>
+
+    <main class="page-body">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="/shopzone/">Home</a>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-current">My Orders</span>
+            </nav>
+
+            <div class="page-title" style="border-bottom:none; padding-bottom:0;">
+                <h1>My Orders</h1>
+            </div>
+
+            <div class="user-layout">
+                <aside class="user-sidebar">
+                    <div class="user-sidebar-header">
+                        <div class="user-sidebar-avatar">U</div>
+                        <div class="user-sidebar-name">User</div>
+                        <div class="user-sidebar-email"></div>
+                    </div>
+                    <nav>
+                        <a href="/shopzone/pages/user/profile.html">&#128100; Profile</a>
+                        <a href="/shopzone/pages/user/orders.html" class="active">&#128230; My Orders</a>
+                        <a href="/shopzone/pages/user/wishlist.html">&#10084; Wishlist</a>
+                        <a href="#" onclick="logout(); return false;">&#9194; Sign Out</a>
+                    </nav>
+                </aside>
+
+                <div id="orders-content">
+                    <div class="loading-container"><div class="spinner"></div><p>Loading orders...</p></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top:none;">
+                <span>&copy; 2026 ShopZone. All rights reserved.</span>
+                <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/api.js" defer></script>
+    <script src="../../js/app.js" defer></script>
+    <script src="../../js/user.js" defer></script>
+</body>
+</html>
